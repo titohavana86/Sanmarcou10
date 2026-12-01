@@ -1,0 +1,1814 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: https://sammarcou10.netlify.app/
+Subject: San Marco Under 10 - Gestione Squadra
+Date: Tue, 01 Dec 2026 14:19:12 GMT
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--QMnT2aMoOI2ZBNkfS5JbcIgdv9JSuvDKpIhp44nqA5----"
+
+
+------MultipartBoundary--QMnT2aMoOI2ZBNkfS5JbcIgdv9JSuvDKpIhp44nqA5----
+Content-Type: text/html
+Content-ID: <frame-12BFC548ECE365A6A452B64D06C000ED@mhtml.blink>
+Content-Transfer-Encoding: binary
+Content-Location: https://sammarcou10.netlify.app/
+
+<!DOCTYPE html><html lang="it"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" type="text/css" href="cid:css-68f82f44-f22b-4647-ac7f-7a00f21561b4@mhtml.blink" /><link rel="stylesheet" type="text/css" href="cid:css-f1c245b3-ad5c-4a5c-8e7d-2df769cb6d0b@mhtml.blink" />
+    
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=e4ccf365-5bf9-4d55-8c51-1a731d1482c5
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>San Marco Under 10 - Gestione Squadra</title>
+    <!-- Tailwind CSS -->
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+    
+    <!-- Firebase SDK (Compat per single-file HTML senza bundler) -->
+    
+    
+
+    
+    
+</head>
+<body class="text-slate-800 pb-24 md:pb-10">
+
+    <!-- INTESTAZIONE GIALLOBLÙ -->
+    <header class="bg-gradient-to-r from-smBlueDark via-smBlue to-blue-800 text-white shadow-lg sticky top-0 z-40 border-b-4 border-smYellow">
+        <div class="max-w-3xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+            <!-- Stemma & Titolo -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-smYellow p-1 shadow-md flex items-center justify-center shrink-0 border-2 border-white">
+                    <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 4L10 12V30C10 45.5 19.4 56.8 32 60C44.6 56.8 54 45.5 54 30V12L32 4Z" fill="#1E3A8A" stroke="#172554" stroke-width="2"></path>
+                        <path d="M14 38L48 14L51 20L17 44L14 38Z" fill="#FACC15" opacity="0.35"></path>
+                        <path d="M22 25L26 19L32 23L38 19L42 25H22Z" fill="#FACC15"></path>
+                        <circle cx="32" cy="34" r="8" fill="#FACC15"></circle>
+                        <circle cx="29.5" cy="32.5" r="1.3" fill="#1E3A8A"></circle>
+                        <circle cx="34.5" cy="32.5" r="1.3" fill="#1E3A8A"></circle>
+                        <path d="M30 36.5Q32 38.5 34 36.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"></path>
+                        <circle cx="32" cy="49" r="4.5" fill="#FFFFFF" stroke="#FACC15" stroke-width="1.5"></circle>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-lg sm:text-xl font-black tracking-tight text-white leading-none truncate">SAN MARCO</h1>
+                        <span class="bg-smYellow text-smBlueDark text-[11px] font-extrabold px-2 py-0.5 rounded-full uppercase shrink-0">U10</span>
+                    </div>
+                    <!-- Stato Sincronizzazione Cloud -->
+                    <div class="flex items-center gap-1.5 mt-1">
+                        <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                        <span id="sync-label" class="text-[11px] text-blue-200 font-semibold truncate">Cloud Sincronizzato</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controlli Modalità Mister & Impostazioni Cloud -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button id="mister-toggle-btn" class="px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition shadow-xs bg-white/15 hover:bg-white/25 text-white border border-white/25">
+                    <span id="mister-lock-icon">🔒</span>
+                    <span id="mister-btn-text" class="hidden sm:inline">Sblocca Mister</span>
+                    <span id="mister-btn-text-mob" class="sm:hidden">Mister</span>
+                </button>
+
+                <button title="Impostazioni Cloud &amp; PIN" class="p-2 rounded-xl bg-smBlueDark/70 hover:bg-smBlueDark text-smYellow border border-blue-700 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra Navigazione Desktop -->
+        <div class="hidden md:block bg-smBlueDark/70 border-t border-blue-800/80">
+            <div class="max-w-3xl mx-auto px-4 py-1.5 flex items-center gap-2">
+                <button id="desk-tab-rosa" class="nav-btn-desk px-4 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-smYellow text-smBlueDark shadow">
+                    👥 Rosa &amp; Convocazioni
+                </button>
+                <button id="desk-tab-lavagna" class="nav-btn-desk px-4 py-1.5 rounded-lg text-xs font-extrabold transition-all text-blue-100 hover:bg-blue-800">
+                    📋 Lavagna Tattica (7v7)
+                </button>
+                <button id="desk-tab-calendario" class="nav-btn-desk px-4 py-1.5 rounded-lg text-xs font-extrabold transition-all text-blue-100 hover:bg-blue-800">
+                    📅 Partite &amp; Risultati
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER INFORMATIVO MODALITÀ GENITORI -->
+    <div id="parent-mode-banner" class="bg-blue-50 border-b border-blue-200 px-4 py-2 text-center">
+        <p class="text-xs font-semibold text-smBlue">
+            👀 <strong>Modalità Genitori (Sola Lettura)</strong> — Stai visualizzando convocazioni, formazione e risultati aggiornati. 
+            <button class="underline font-extrabold text-smBlueDark ml-1">Sei il Mister? Sblocca</button>
+        </p>
+    </div>
+
+    <!-- NOTIFICA TOAST FLUTTUANTE -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border-2 border-smYellow flex items-center gap-2.5 text-sm font-bold transition-all duration-300 opacity-0 pointer-events-none translate-y-[-10px] max-w-[92vw]">
+        <span id="toast-icon" class="text-lg shrink-0">✅</span>
+        <span id="toast-msg" class="truncate">Operazione completata!</span>
+    </div>
+
+    <!-- CONTENITORE PRINCIPALE -->
+    <main class="max-w-3xl mx-auto px-3 sm:px-4 pt-4">
+
+        <!-- =========================================================
+             SEZIONE 1: ROSA & CONVOCAZIONI (CALCIO A 7)
+             ========================================================= -->
+        <section id="section-rosa" class="space-y-4">
+            
+            <!-- Card Dettagli Prossima Partita / Ritrovo -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-smBlue text-white px-4 py-2.5 flex items-center justify-between">
+                    <h2 class="font-bold text-sm uppercase tracking-wider flex items-center gap-2">
+                        <span>⚽</span> Prossima Partita &amp; Ritrovo
+                    </h2>
+                    <span class="mister-only text-[11px] bg-blue-800 px-2.5 py-0.5 rounded-full text-smYellow font-semibold">Modificabile</span>
+                </div>
+                <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Avversario</label>
+                        <input type="text" id="match-opponent" placeholder="Es. Virtus Calcio U10" class="match-detail-input w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue focus:bg-white disabled:opacity-90 disabled:bg-slate-100 disabled:text-slate-800" disabled="">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Data</label>
+                            <input type="date" id="match-date" class="match-detail-input w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue focus:bg-white disabled:opacity-90 disabled:bg-slate-100 disabled:text-slate-800" disabled="">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Ora Ritrovo</label>
+                            <input type="time" id="match-time" class="match-detail-input w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue focus:bg-white disabled:opacity-90 disabled:bg-slate-100 disabled:text-slate-800" disabled="">
+                        </div>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Campo / Luogo Ritrovo</label>
+                        <input type="text" id="match-location" placeholder="Campo Sportivo Oratorio Sacra Famiglia, Cinisello Balsamo" class="match-detail-input w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue focus:bg-white disabled:opacity-90 disabled:bg-slate-100 disabled:text-slate-800" disabled="">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra Contatore Convocati & Azioni Rapide Mister -->
+            <div class="bg-gradient-to-r from-smYellow to-yellow-300 rounded-2xl p-4 shadow-sm border border-yellow-400 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-smBlueDark/80">Convocati Partita</div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="convocati-count" class="text-3xl font-black text-smBlueDark">0</span>
+                        <span id="total-players-count" class="text-sm font-bold text-smBlueDark/80">/ 12 giocatori in rosa</span>
+                    </div>
+                </div>
+                <div class="mister-only flex items-center gap-2">
+                    <button class="px-3 py-2 bg-white/90 hover:bg-white text-smBlueDark font-bold text-xs rounded-xl shadow-sm active:scale-95 transition">
+                        Tutti ✅
+                    </button>
+                    <button class="px-3 py-2 bg-smBlueDark/10 hover:bg-smBlueDark/20 text-smBlueDark font-bold text-xs rounded-xl active:scale-95 transition">
+                        Azzera
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pulsante WhatsApp (visibile al Mister) + Anteprima (visibile a tutti) -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                <button class="mister-only w-full py-4 px-5 bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-white font-black text-base sm:text-lg rounded-2xl shadow-md flex items-center justify-center gap-3 transition">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"></path><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.489l4.614-1.462C7.318 23.285 9.575 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-2.185 0-4.219-.678-5.902-1.832l-3.199 1.014 1.037-3.109C2.681 16.173 2 14.167 2 12 2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"></path></svg>
+                    <span>Copia Messaggio WhatsApp</span>
+                </button>
+
+                <details class="group bg-slate-50 rounded-xl border border-slate-200">
+                    <summary class="px-3.5 py-2.5 text-xs font-bold text-slate-600 cursor-pointer flex items-center justify-between select-none">
+                        <span>📋 Riepilogo Convocazioni formattato</span>
+                        <span class="group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-3.5 pb-3 pt-1 border-t border-slate-200">
+                        <pre id="whatsapp-preview" class="text-xs text-slate-700 whitespace-pre-wrap font-sans bg-white p-3 rounded-lg border border-slate-200 leading-relaxed">🟡🔵 *SAN MARCO UNDER 10* 🔵🟡
+⚽ *CONVOCAZIONI PARTITA*
+
+🆚 *Avversario:* San Giuseppe Artigiano Sga
+📅 *Data:* Sabato 05/12/2026
+⏰ *Ritrovo:* ore 13:30
+📍 *Campo:* Parrocchia S. Giuseppe Via fermi 1 Lissone 
+
+📋 *ELENCO CONVOCATI (0):*
+_Nessun giocatore selezionato_
+
+🎒 *Ricordarsi:* borsa, parastinchi, borraccia e divisa gialloblù!
+Forza San Marco! 🦁💛💙</pre>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Form Aggiungi Giocatore (Solo Mister) -->
+            <div class="mister-only bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">➕ Aggiungi Giocatore alla Rosa</h3>
+                <form class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="new-player-name" placeholder="Nome giocatore *" required="" class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                    <div class="flex gap-2">
+                        <input type="number" id="new-player-number" placeholder="N°" min="1" max="99" class="w-20 px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-center focus:outline-none focus:ring-2 focus:ring-smBlue">
+                        <select id="new-player-role" class="flex-1 sm:w-36 px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                            <option value="Portiere">Portiere</option>
+                            <option value="Difensore">Difensore</option>
+                            <option value="Centrocampista">Centrocampista</option>
+                            <option value="Attaccante">Attaccante</option>
+                            <option value="Giocatore" selected="">Giocatore</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="px-5 py-2.5 bg-smBlue hover:bg-smBlueDark text-white font-bold text-sm rounded-xl shadow-sm active:scale-95 transition shrink-0">
+                        Aggiungi
+                    </button>
+                </form>
+            </div>
+
+            <!-- Lista Giocatori in Rosa -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <h3 class="font-extrabold text-sm text-smBlueDark">Rosa Giocatori San Marco U10</h3>
+                    <span class="mister-only text-xs text-slate-500 font-medium">Tocca per convocare</span>
+                </div>
+                <div id="roster-list" class="divide-y divide-slate-100"><div class="p-3.5 flex items-center justify-between gap-3 transition bg-white">
+                        <div class="flex items-center gap-3 flex-1 min-w-0 ">
+                            <span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center shrink-0 shadow-xs">#14</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800 truncate">Manuel Cabanas</div>
+                                <div class="text-xs font-semibold text-slate-400">Centrocampista</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button disabled="" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border bg-slate-100 text-slate-500 border-slate-200 cursor-default">
+                                <span>Non convocato</span>
+                            </button>
+
+                            <button title="Rimuovi dalla rosa" class="mister-only p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div><div class="p-3.5 flex items-center justify-between gap-3 transition bg-white">
+                        <div class="flex items-center gap-3 flex-1 min-w-0 ">
+                            <span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center shrink-0 shadow-xs">#16</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800 truncate">Adel</div>
+                                <div class="text-xs font-semibold text-slate-400">Giocatore</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button disabled="" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border bg-slate-100 text-slate-500 border-slate-200 cursor-default">
+                                <span>Non convocato</span>
+                            </button>
+
+                            <button title="Rimuovi dalla rosa" class="mister-only p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div><div class="p-3.5 flex items-center justify-between gap-3 transition bg-white">
+                        <div class="flex items-center gap-3 flex-1 min-w-0 ">
+                            <span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center shrink-0 shadow-xs">#12</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800 truncate">Simone Mancin</div>
+                                <div class="text-xs font-semibold text-slate-400">Portiere</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button disabled="" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border bg-slate-100 text-slate-500 border-slate-200 cursor-default">
+                                <span>Non convocato</span>
+                            </button>
+
+                            <button title="Rimuovi dalla rosa" class="mister-only p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div><div class="p-3.5 flex items-center justify-between gap-3 transition bg-white">
+                        <div class="flex items-center gap-3 flex-1 min-w-0 ">
+                            <span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center shrink-0 shadow-xs">#9</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800 truncate">Sasha Di Palma</div>
+                                <div class="text-xs font-semibold text-slate-400">Difensore</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button disabled="" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border bg-slate-100 text-slate-500 border-slate-200 cursor-default">
+                                <span>Non convocato</span>
+                            </button>
+
+                            <button title="Rimuovi dalla rosa" class="mister-only p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div><div class="p-3.5 flex items-center justify-between gap-3 transition bg-white">
+                        <div class="flex items-center gap-3 flex-1 min-w-0 ">
+                            <span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center shrink-0 shadow-xs">#2</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800 truncate">Federico Zungri</div>
+                                <div class="text-xs font-semibold text-slate-400">Difensore</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button disabled="" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border bg-slate-100 text-slate-500 border-slate-200 cursor-default">
+                                <span>Non convocato</span>
+                            </button>
+
+                            <button title="Rimuovi dalla rosa" class="mister-only p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div><div class="p-3.5 flex items-center justify-between gap-3 transition bg-white">
+                        <div class="flex items-center gap-3 flex-1 min-w-0 ">
+                            <span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center shrink-0 shadow-xs">#10</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800 truncate">Paolo Serughetti</div>
+                                <div class="text-xs font-semibold text-slate-400">Attaccante</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button disabled="" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border bg-slate-100 text-slate-500 border-slate-200 cursor-default">
+                                <span>Non convocato</span>
+                            </button>
+
+                            <button title="Rimuovi dalla rosa" class="mister-only p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div><div class="p-3.5 flex items-center justify-between gap-3 transition bg-white">
+                        <div class="flex items-center gap-3 flex-1 min-w-0 ">
+                            <span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center shrink-0 shadow-xs">#11</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800 truncate">Enea Grechi</div>
+                                <div class="text-xs font-semibold text-slate-400">Attaccante</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button disabled="" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border bg-slate-100 text-slate-500 border-slate-200 cursor-default">
+                                <span>Non convocato</span>
+                            </button>
+
+                            <button title="Rimuovi dalla rosa" class="mister-only p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div><div class="p-3.5 flex items-center justify-between gap-3 transition bg-white">
+                        <div class="flex items-center gap-3 flex-1 min-w-0 ">
+                            <span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center shrink-0 shadow-xs">#6</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800 truncate">Youssef Boulhia</div>
+                                <div class="text-xs font-semibold text-slate-400">Centrocampista</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button disabled="" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border bg-slate-100 text-slate-500 border-slate-200 cursor-default">
+                                <span>Non convocato</span>
+                            </button>
+
+                            <button title="Rimuovi dalla rosa" class="mister-only p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div><div class="p-3.5 flex items-center justify-between gap-3 transition bg-white">
+                        <div class="flex items-center gap-3 flex-1 min-w-0 ">
+                            <span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center shrink-0 shadow-xs">#17</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800 truncate">Marcellino Abadir</div>
+                                <div class="text-xs font-semibold text-slate-400">Giocatore</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button disabled="" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border bg-slate-100 text-slate-500 border-slate-200 cursor-default">
+                                <span>Non convocato</span>
+                            </button>
+
+                            <button title="Rimuovi dalla rosa" class="mister-only p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div><div class="p-3.5 flex items-center justify-between gap-3 transition bg-white">
+                        <div class="flex items-center gap-3 flex-1 min-w-0 ">
+                            <span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center shrink-0 shadow-xs">#18</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800 truncate">Adam Elsayed</div>
+                                <div class="text-xs font-semibold text-slate-400">Giocatore</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button disabled="" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border bg-slate-100 text-slate-500 border-slate-200 cursor-default">
+                                <span>Non convocato</span>
+                            </button>
+
+                            <button title="Rimuovi dalla rosa" class="mister-only p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div><div class="p-3.5 flex items-center justify-between gap-3 transition bg-white">
+                        <div class="flex items-center gap-3 flex-1 min-w-0 ">
+                            <span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center shrink-0 shadow-xs">#7</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800 truncate">Alessandro Cascone</div>
+                                <div class="text-xs font-semibold text-slate-400">Portiere</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button disabled="" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border bg-slate-100 text-slate-500 border-slate-200 cursor-default">
+                                <span>Non convocato</span>
+                            </button>
+
+                            <button title="Rimuovi dalla rosa" class="mister-only p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div><div class="p-3.5 flex items-center justify-between gap-3 transition bg-white">
+                        <div class="flex items-center gap-3 flex-1 min-w-0 ">
+                            <span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center shrink-0 shadow-xs">#8</span>
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800 truncate">Lorenzo Lopez</div>
+                                <div class="text-xs font-semibold text-slate-400">Attaccante</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button disabled="" class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border bg-slate-100 text-slate-500 border-slate-200 cursor-default">
+                                <span>Non convocato</span>
+                            </button>
+
+                            <button title="Rimuovi dalla rosa" class="mister-only p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+                        </div>
+                    </div></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEZIONE 2: LAVAGNA TATTICA (CAMPO CALCIO A 7)
+             ========================================================= -->
+        <section id="section-lavagna" class="hidden space-y-4">
+            
+            <!-- Controlli Modulo (Modificabili solo dal Mister) -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-black text-base text-smBlueDark">Formazione in Campo (7 vs 7)</h2>
+                        <p class="mister-only text-xs text-slate-500">Tocca una pedina per assegnare il giocatore o trascinala sul campo.</p>
+                        <p class="text-xs text-slate-500" id="pitch-readonly-hint">Schieramento attuale del San Marco Under 10.</p>
+                    </div>
+                    <div class="mister-only flex items-center gap-1.5">
+                        <button class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+                            🔄 Reset
+                        </button>
+                        <button class="px-3.5 py-2 bg-smBlue hover:bg-smBlueDark text-white font-bold text-xs rounded-xl shadow-sm transition">
+                            💾 Salva
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Selettore Modulo -->
+                <div class="pt-1">
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Modulo Calcio a 7 (1 + 6)</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button id="form-btn-2-3-1" class="formation-btn py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 transition text-center bg-smYellow/25 border-smYellow text-smBlueDark shadow-xs" disabled="">
+                            2 - 3 - 1
+                        </button>
+                        <button id="form-btn-3-2-1" class="formation-btn py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 transition text-center bg-slate-50 border-slate-200 text-slate-600" disabled="">
+                            3 - 2 - 1
+                        </button>
+                        <button id="form-btn-2-2-2" class="formation-btn py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 transition text-center bg-slate-50 border-slate-200 text-slate-600" disabled="">
+                            2 - 2 - 2
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campo da Calcio a 7 Interattivo -->
+            <div class="bg-white p-2 sm:p-3 rounded-3xl shadow-md border border-slate-200">
+                <div id="soccer-pitch" class="pitch-container w-full aspect-[3/4] sm:aspect-[4/4.5] max-h-[620px] rounded-2xl border-4 border-white shadow-inner mx-auto">
+                    
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 300 400" preserveAspectRatio="none">
+                        <rect x="10" y="10" width="280" height="380" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2.5"></rect>
+                        <line x1="10" y1="200" x2="290" y2="200" stroke="rgba(255,255,255,0.75)" stroke-width="2"></line>
+                        <circle cx="150" cy="200" r="36" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"></circle>
+                        <circle cx="150" cy="200" r="3" fill="rgba(255,255,255,0.85)"></circle>
+                        
+                        <rect x="75" y="10" width="150" height="52" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"></rect>
+                        <rect x="115" y="10" width="70" height="20" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"></rect>
+                        <circle cx="150" cy="46" r="2.5" fill="rgba(255,255,255,0.85)"></circle>
+                        <rect x="128" y="3" width="44" height="7" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.9)" stroke-width="2"></rect>
+
+                        <rect x="75" y="338" width="150" height="52" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"></rect>
+                        <rect x="115" y="370" width="70" height="20" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"></rect>
+                        <circle cx="150" cy="354" r="2.5" fill="rgba(255,255,255,0.85)"></circle>
+                        <rect x="128" y="390" width="44" height="7" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.9)" stroke-width="2"></rect>
+
+                        <path d="M 10 20 A 10 10 0 0 0 20 10" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"></path>
+                        <path d="M 280 10 A 10 10 0 0 0 290 20" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"></path>
+                        <path d="M 10 380 A 10 10 0 0 1 20 390" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"></path>
+                        <path d="M 280 390 A 10 10 0 0 1 290 380" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"></path>
+                    </svg>
+
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-15">
+                        <span class="text-white font-black text-3xl tracking-widest uppercase">SAN MARCO</span>
+                    </div>
+
+                    <div id="pitch-tokens-layer" class="absolute inset-0"><div class="player-token flex flex-col items-center select-none" data-slot-index="0" style="left: 50%; top: 88%;">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 text-slate-500 border-dashed border-slate-400 border-[3px] shadow-lg flex items-center justify-center font-black text-sm sm:text-base transition-transform">
+                        •
+                    </div>
+                    <span class="mt-1 px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-extrabold tracking-tight shadow-md max-w-[88px] truncate bg-black/60 text-white">
+                        POR
+                    </span>
+                </div><div class="player-token flex flex-col items-center select-none" data-slot-index="1" style="left: 30%; top: 70%;">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 text-slate-500 border-dashed border-slate-400 border-[3px] shadow-lg flex items-center justify-center font-black text-sm sm:text-base transition-transform">
+                        •
+                    </div>
+                    <span class="mt-1 px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-extrabold tracking-tight shadow-md max-w-[88px] truncate bg-black/60 text-white">
+                        DIF SX
+                    </span>
+                </div><div class="player-token flex flex-col items-center select-none" data-slot-index="2" style="left: 70%; top: 70%;">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 text-slate-500 border-dashed border-slate-400 border-[3px] shadow-lg flex items-center justify-center font-black text-sm sm:text-base transition-transform">
+                        •
+                    </div>
+                    <span class="mt-1 px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-extrabold tracking-tight shadow-md max-w-[88px] truncate bg-black/60 text-white">
+                        DIF DX
+                    </span>
+                </div><div class="player-token flex flex-col items-center select-none" data-slot-index="3" style="left: 20%; top: 47%;">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 text-slate-500 border-dashed border-slate-400 border-[3px] shadow-lg flex items-center justify-center font-black text-sm sm:text-base transition-transform">
+                        •
+                    </div>
+                    <span class="mt-1 px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-extrabold tracking-tight shadow-md max-w-[88px] truncate bg-black/60 text-white">
+                        EST SX
+                    </span>
+                </div><div class="player-token flex flex-col items-center select-none" data-slot-index="4" style="left: 50%; top: 50%;">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-smYellow text-smBlueDark border-smBlueDark border-[3px] shadow-lg flex items-center justify-center font-black text-sm sm:text-base transition-transform">
+                        14
+                    </div>
+                    <span class="mt-1 px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-extrabold tracking-tight shadow-md max-w-[88px] truncate bg-smBlueDark text-white border border-smYellow/60">
+                        Manuel Cabanas
+                    </span>
+                </div><div class="player-token flex flex-col items-center select-none" data-slot-index="5" style="left: 80%; top: 47%;">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 text-slate-500 border-dashed border-slate-400 border-[3px] shadow-lg flex items-center justify-center font-black text-sm sm:text-base transition-transform">
+                        •
+                    </div>
+                    <span class="mt-1 px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-extrabold tracking-tight shadow-md max-w-[88px] truncate bg-black/60 text-white">
+                        EST DX
+                    </span>
+                </div><div class="player-token flex flex-col items-center select-none" data-slot-index="6" style="left: 50%; top: 24%;">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/90 text-slate-500 border-dashed border-slate-400 border-[3px] shadow-lg flex items-center justify-center font-black text-sm sm:text-base transition-transform">
+                        •
+                    </div>
+                    <span class="mt-1 px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-extrabold tracking-tight shadow-md max-w-[88px] truncate bg-black/60 text-white">
+                        ATT
+                    </span>
+                </div></div>
+                </div>
+            </div>
+
+            <!-- Panchina / Convocati a disposizione -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">🪑 Panchina / Convocati a disposizione</h3>
+                <div id="bench-list" class="flex flex-wrap gap-2"><span class="text-xs text-slate-400 font-medium">Tutti i convocati sono già schierati in campo!</span></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEZIONE 3: CALENDARIO PARTITE & RISULTATI
+             ========================================================= -->
+        <section id="section-calendario" class="hidden space-y-4">
+            
+            <!-- Riepilogo Statistiche Squadra -->
+            <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 text-center">
+                    <div id="stat-played" class="text-2xl font-black text-smBlueDark">0</div>
+                    <div class="text-[11px] font-bold text-slate-500 uppercase">Giocate</div>
+                </div>
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 text-center">
+                    <div id="stat-wins" class="text-2xl font-black text-emerald-600">0</div>
+                    <div class="text-[11px] font-bold text-slate-500 uppercase">Vittorie</div>
+                </div>
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 text-center">
+                    <div id="stat-draws" class="text-2xl font-black text-amber-500">0</div>
+                    <div class="text-[11px] font-bold text-slate-500 uppercase">Pareggi</div>
+                </div>
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 text-center">
+                    <div id="stat-goals" class="text-2xl font-black text-smBlue">0</div>
+                    <div class="text-[11px] font-bold text-slate-500 uppercase">Gol Fatti</div>
+                </div>
+            </div>
+
+            <!-- Scheda Aggiungi Nuova Partita (Solo Mister) -->
+            <div class="mister-only bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-smBlue text-white px-4 py-2.5 flex items-center justify-between">
+                    <h2 class="font-bold text-sm uppercase tracking-wider">➕ Aggiungi Nuova Partita</h2>
+                </div>
+                <form class="p-4 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Avversario *</label>
+                            <input type="text" id="cal-opponent" placeholder="Es. Oratorio San Luigi" required="" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Data *</label>
+                                <input type="date" id="cal-date" required="" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Ora</label>
+                                <input type="time" id="cal-time" value="15:00" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Dove</label>
+                            <select id="cal-homeaway" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                                <option value="Casa">🏠 In Casa</option>
+                                <option value="Trasferta">🚌 Trasferta</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Campo / Indirizzo</label>
+                            <input type="text" id="cal-location" value="Campo Sportivo Oratorio Sacra Famiglia, Cinisello Balsamo" placeholder="Campo Sportivo Oratorio Sacra Famiglia, Cinisello Balsamo" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-smYellow hover:bg-smYellowDark text-smBlueDark font-black text-sm rounded-xl shadow-sm active:scale-[0.99] transition">
+                        Salva in Calendario
+                    </button>
+                </form>
+            </div>
+
+            <!-- Prossime Partite -->
+            <div class="space-y-2.5">
+                <h3 class="text-sm font-black uppercase tracking-wider text-smBlueDark px-1 flex items-center gap-2">
+                    <span>🗓️</span> Prossime Partite
+                </h3>
+                <div id="upcoming-matches-list" class="space-y-3"><div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-blue-100 text-smBlue">
+                                    Trasferta
+                                </span>
+                                <span class="text-xs font-bold text-slate-500">Sabato 05/12/2026 • ore 14:30</span>
+                            </div>
+                            <div class="font-black text-base text-slate-800">San Marco U10 <span class="text-slate-400 font-bold">vs</span> S. Giuseppe Artigiano Sga</div>
+                            <div class="text-xs text-slate-500 font-medium">📍 Parrocchia S. Giuseppe  Via fermi 1 Lissone</div>
+                        </div>
+                        <div class="mister-only flex items-center gap-2 self-end sm:self-center">
+                            <button class="px-3.5 py-2 bg-smBlue hover:bg-smBlueDark text-white font-bold text-xs rounded-xl shadow-xs transition">
+                                ⚽ Risultato
+                            </button>
+                            <button class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition" title="Elimina">
+                                ✕
+                            </button>
+                        </div>
+                    </div><div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-blue-100 text-smBlue">
+                                    Trasferta
+                                </span>
+                                <span class="text-xs font-bold text-slate-500">Giovedì 10/12/2026 • ore 18:30</span>
+                            </div>
+                            <div class="font-black text-base text-slate-800">San Marco U10 <span class="text-slate-400 font-bold">vs</span> S. Luigi Biassono</div>
+                            <div class="text-xs text-slate-500 font-medium">📍 Oratorio S. Luigi Via Tintori 23 Biassono</div>
+                        </div>
+                        <div class="mister-only flex items-center gap-2 self-end sm:self-center">
+                            <button class="px-3.5 py-2 bg-smBlue hover:bg-smBlueDark text-white font-bold text-xs rounded-xl shadow-xs transition">
+                                ⚽ Risultato
+                            </button>
+                            <button class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition" title="Elimina">
+                                ✕
+                            </button>
+                        </div>
+                    </div><div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-smYellow text-smBlueDark">
+                                    Casa
+                                </span>
+                                <span class="text-xs font-bold text-slate-500">Domenica 13/12/2026 • ore 17:00</span>
+                            </div>
+                            <div class="font-black text-base text-slate-800">San Marco U10 <span class="text-slate-400 font-bold">vs</span> San Carlo Nova</div>
+                            <div class="text-xs text-slate-500 font-medium">📍 Campo Sportivo Oratorio Sacra Famiglia, Cinisello Balsamo</div>
+                        </div>
+                        <div class="mister-only flex items-center gap-2 self-end sm:self-center">
+                            <button class="px-3.5 py-2 bg-smBlue hover:bg-smBlueDark text-white font-bold text-xs rounded-xl shadow-xs transition">
+                                ⚽ Risultato
+                            </button>
+                            <button class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition" title="Elimina">
+                                ✕
+                            </button>
+                        </div>
+                    </div><div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-smYellow text-smBlueDark">
+                                    Casa
+                                </span>
+                                <span class="text-xs font-bold text-slate-500">Domenica 17/01/2027 • ore 16:00</span>
+                            </div>
+                            <div class="font-black text-base text-slate-800">San Marco U10 <span class="text-slate-400 font-bold">vs</span> Ascot Triante</div>
+                            <div class="text-xs text-slate-500 font-medium">📍 Campo Sportivo Oratorio Sacra Famiglia, Cinisello Balsamo</div>
+                        </div>
+                        <div class="mister-only flex items-center gap-2 self-end sm:self-center">
+                            <button class="px-3.5 py-2 bg-smBlue hover:bg-smBlueDark text-white font-bold text-xs rounded-xl shadow-xs transition">
+                                ⚽ Risultato
+                            </button>
+                            <button class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition" title="Elimina">
+                                ✕
+                            </button>
+                        </div>
+                    </div><div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase bg-blue-100 text-smBlue">
+                                    Trasferta
+                                </span>
+                                <span class="text-xs font-bold text-slate-500">Domenica 24/01/2027 • ore 15:45</span>
+                            </div>
+                            <div class="font-black text-base text-slate-800">San Marco U10 <span class="text-slate-400 font-bold">vs</span> Desiano blu</div>
+                            <div class="text-xs text-slate-500 font-medium">📍 Oratorio Maschile Via dei tigli 4 Desio</div>
+                        </div>
+                        <div class="mister-only flex items-center gap-2 self-end sm:self-center">
+                            <button class="px-3.5 py-2 bg-smBlue hover:bg-smBlueDark text-white font-bold text-xs rounded-xl shadow-xs transition">
+                                ⚽ Risultato
+                            </button>
+                            <button class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition" title="Elimina">
+                                ✕
+                            </button>
+                        </div>
+                    </div></div>
+            </div>
+
+            <!-- Risultati Giocati -->
+            <div class="space-y-2.5 pt-2">
+                <h3 class="text-sm font-black uppercase tracking-wider text-smBlueDark px-1 flex items-center gap-2">
+                    <span>🏆</span> Risultati Giocati
+                </h3>
+                <div id="played-matches-list" class="space-y-3"><div class="bg-white p-5 rounded-2xl border border-slate-200 text-center text-xs text-slate-400 font-semibold">Nessun risultato ancora registrato.</div></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BARRA DI NAVIGAZIONE INFERIORE MOBILE -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-[0_-4px_15px_rgba(0,0,0,0.06)] z-40 px-2 py-1.5">
+        <div class="grid grid-cols-3 gap-1 max-w-md mx-auto">
+            <button id="mob-tab-rosa" class="nav-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-smBlue text-white transition">
+                <span class="text-xl leading-none mb-1">👥</span>
+                <span class="text-[11px] font-extrabold tracking-tight">Rosa &amp; Convocati</span>
+            </button>
+            <button id="mob-tab-lavagna" class="nav-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 hover:bg-slate-100 transition">
+                <span class="text-xl leading-none mb-1">📋</span>
+                <span class="text-[11px] font-bold tracking-tight">Formazione 7v7</span>
+            </button>
+            <button id="mob-tab-calendario" class="nav-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 hover:bg-slate-100 transition">
+                <span class="text-xl leading-none mb-1">📅</span>
+                <span class="text-[11px] font-bold tracking-tight">Partite</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         MODALE 1: SBLOCCO PIN MISTER
+         ========================================================= -->
+    <div id="pin-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden border-2 border-smYellow">
+            <div class="bg-smBlue text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🔐</span>
+                    <h3 class="font-black text-base">Accesso Mister</h3>
+                </div>
+                <button class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+            </div>
+            <form class="p-5 space-y-4">
+                <p class="text-xs text-slate-600 font-medium leading-relaxed">
+                    Inserisci il <strong>PIN Allenatore</strong> per convocare i giocatori, modificare la formazione e aggiornare i risultati.
+                </p>
+                <div>
+                    <input type="password" id="pin-input" inputmode="numeric" maxlength="8" placeholder="••••" required="" class="w-full py-3.5 px-4 text-center text-2xl font-black tracking-[0.4em] bg-slate-50 border-2 border-slate-300 rounded-2xl focus:outline-none focus:border-smBlue">
+                    <p id="pin-error-msg" class="text-xs text-red-600 font-bold text-center mt-2 hidden">PIN errato. Riprova!</p>
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-smYellow hover:bg-smYellowDark text-smBlueDark font-black text-sm rounded-2xl shadow">
+                    Sblocca Modalità Mister
+                </button>
+                <p class="text-[11px] text-center text-slate-400">PIN predefinito iniziale: <strong>1234</strong> (modificabile nelle impostazioni)</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODALE 2: IMPOSTAZIONI CLOUD FIREBASE, CONDIVISIONE & PIN
+         ========================================================= -->
+    <div id="settings-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-smBlue text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-black text-base">☁️ Sincronizzazione Cloud &amp; PIN</h3>
+                    <p class="text-xs text-blue-200">Condividi i dati in tempo reale con i genitori</p>
+                </div>
+                <button class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-5">
+                
+                <!-- Stato connessione attuale -->
+                <div class="p-3.5 rounded-2xl border bg-slate-50 border-slate-200 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-extrabold uppercase text-slate-500">Stato Database Cloud</div>
+                        <div id="settings-cloud-status" class="text-sm font-black text-slate-800 mt-0.5">Cloud Sincronizzato</div>
+                    </div>
+                    <button id="btn-share-link" class="px-3.5 py-2 bg-smBlue hover:bg-smBlueDark text-white font-bold text-xs rounded-xl shadow-xs shrink-0">
+                        🔗 Copia Link App
+                    </button>
+                </div>
+
+                <!-- Guida rapida Firebase -->
+                <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 space-y-2">
+                    <h4 class="text-xs font-black uppercase text-smBlueDark">Come collegare Firebase (Gratuito - 3 minuti)</h4>
+                    <ol class="text-xs text-slate-700 space-y-1.5 list-decimal pl-4 font-medium leading-relaxed">
+                        <li>Vai su <a href="https://console.firebase.google.com/" target="_blank" rel="noopener" class="underline font-bold text-smBlue">console.firebase.google.com</a> e crea un progetto (es. <em>san-marco-u10</em>).</li>
+                        <li>Nel menu a sinistra apri <strong>Compila &gt; Realtime Database</strong>, clicca <em>Crea database</em> e avvialo in <strong>Modalità di test</strong>.</li>
+                        <li>Copia l'URL del database che compare in alto (es. <code class="bg-white px-1 rounded border">https://san-marco-u10-default-rtdb.europe-west1.firebasedatabase.app</code>) e incollalo qui sotto.</li>
+                        <li>Usa poi il pulsante <strong>Copia Link App</strong> qui sopra per inviare ai genitori il link già configurato!</li>
+                    </ol>
+                </div>
+
+                <!-- Form URL Firebase -->
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">URL Firebase Realtime Database</label>
+                        <input type="url" id="firebase-db-url" placeholder="https://tuo-progetto-default-rtdb.europe-west1.firebasedatabase.app" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button class="flex-1 py-3 bg-smYellow hover:bg-smYellowDark text-smBlueDark font-black text-xs rounded-xl shadow-xs">
+                            ⚡ Collega e Sincronizza
+                        </button>
+                        <button class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl">
+                            Scollega
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cambio PIN Allenatore (visibile solo se Mister sbloccato) -->
+                <div class="mister-only pt-3 border-t border-slate-200 space-y-2.5">
+                    <h4 class="text-xs font-black uppercase text-slate-600">🔐 Modifica PIN Allenatore</h4>
+                    <div class="flex gap-2">
+                        <input type="text" id="new-mister-pin" inputmode="numeric" maxlength="8" placeholder="Nuovo PIN (es. 2016)" class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                        <button class="px-4 py-2.5 bg-smBlue text-white font-bold text-xs rounded-xl">
+                            Salva PIN
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE ASSEGNAZIONE GIOCATORE SU PEDINA (LAVAGNA TATTICA) -->
+    <div id="player-select-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
+            <div class="bg-smBlue text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <h3 class="font-black text-base" id="modal-slot-title">Seleziona Giocatore</h3>
+                    <p class="text-xs text-blue-200">Scegli chi schierare in questa posizione</p>
+                </div>
+                <button class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+            </div>
+            <div class="p-4 max-h-[65vh] overflow-y-auto space-y-2" id="modal-players-list"></div>
+            <div class="p-3 bg-slate-50 border-t border-slate-200 flex justify-between gap-2">
+                <button class="px-4 py-2.5 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs rounded-xl">
+                    Libera posizione
+                </button>
+                <button class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs rounded-xl">
+                    Chiudi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE MODIFICA RISULTATO & NOTE PARTITA -->
+    <div id="result-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
+            <div class="bg-smBlue text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="font-black text-base">⚽ Risultato &amp; Note Partita</h3>
+                <button class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+            </div>
+            <form class="p-5 space-y-4">
+                
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div class="grid grid-cols-3 items-center gap-2 text-center">
+                        <div>
+                            <span class="block text-xs font-black text-smBlueDark uppercase mb-1">San Marco</span>
+                            <input type="number" id="edit-goals-for" min="0" max="50" required="" class="w-full py-3 text-center text-2xl font-black bg-white border-2 border-smBlue rounded-xl focus:outline-none">
+                        </div>
+                        <div class="text-xl font-black text-slate-400 pt-4">-</div>
+                        <div>
+                            <span id="edit-opponent-label" class="block text-xs font-black text-slate-600 uppercase mb-1 truncate">Avversario</span>
+                            <input type="number" id="edit-goals-against" min="0" max="50" required="" class="w-full py-3 text-center text-2xl font-black bg-white border-2 border-slate-300 rounded-xl focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Marcatori / Note Allenatore</label>
+                    <textarea id="edit-match-notes" rows="3" placeholder="Es. Doppietta di Pablo, gol di Enea. Ottima difesa!" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-smBlue"></textarea>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <button type="button" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl">
+                        Segna non giocata
+                    </button>
+                    <button type="submit" class="px-6 py-3 bg-smYellow hover:bg-smYellowDark text-smBlueDark font-black text-sm rounded-xl shadow">
+                        Salva Risultato
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+
+
+<iframe id="nl-badge-frame" title="Powered by Netlify" src="cid:frame-499EDA66F546D4DDF2677E2D0A96D2E1@mhtml.blink" style="position: fixed; bottom: 0px; right: 0px; border: 0px; margin: 0px; padding: 0px; background: transparent; color-scheme: dark; z-index: 2147483645; width: 192px; height: 63px; clip-path: path(&quot;M 3 3 H 179 V 50 H 3 Z&quot;);" data-nl-ready="1"></iframe></body></html>
+------MultipartBoundary--QMnT2aMoOI2ZBNkfS5JbcIgdv9JSuvDKpIhp44nqA5----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap
+
+@charset "utf-8";
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 400; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 500; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 600; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 700; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 800; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 800; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 800; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 800; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 800; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 800; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 800; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 900; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+460-52F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 900; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+301, U+400-45F, U+490-491, U+4B0-4B1, U+2116; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 900; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+1F00-1FFF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 900; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+370-377, U+37A-37F, U+384-38A, U+38C, U+38E-3A1, U+3A3-3FF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 900; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+102-103, U+110-111, U+128-129, U+168-169, U+1A0-1A1, U+1AF-1B0, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1EA0-1EF9, U+20AB; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 900; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7W0Q5n-wU.woff2") format("woff2"); unicode-range: U+100-2BA, U+2BD-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-2FF, U+304, U+308, U+329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: Inter; font-style: normal; font-weight: 900; font-display: swap; src: url("https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2") format("woff2"); unicode-range: U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+304, U+308, U+329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+------MultipartBoundary--QMnT2aMoOI2ZBNkfS5JbcIgdv9JSuvDKpIhp44nqA5----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: cid:css-f1c245b3-ad5c-4a5c-8e7d-2df769cb6d0b@mhtml.blink
+
+@charset "utf-8";
+
+*, ::before, ::after { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
+
+::backdrop { --tw-border-spacing-x: 0; --tw-border-spacing-y: 0; --tw-translate-x: 0; --tw-translate-y: 0; --tw-rotate: 0; --tw-skew-x: 0; --tw-skew-y: 0; --tw-scale-x: 1; --tw-scale-y: 1; --tw-pan-x: ; --tw-pan-y: ; --tw-pinch-zoom: ; --tw-scroll-snap-strictness: proximity; --tw-gradient-from-position: ; --tw-gradient-via-position: ; --tw-gradient-to-position: ; --tw-ordinal: ; --tw-slashed-zero: ; --tw-numeric-figure: ; --tw-numeric-spacing: ; --tw-numeric-fraction: ; --tw-ring-inset: ; --tw-ring-offset-width: 0px; --tw-ring-offset-color: #fff; --tw-ring-color: rgb(59 130 246 / 0.5); --tw-ring-offset-shadow: 0 0 #0000; --tw-ring-shadow: 0 0 #0000; --tw-shadow: 0 0 #0000; --tw-shadow-colored: 0 0 #0000; --tw-blur: ; --tw-brightness: ; --tw-contrast: ; --tw-grayscale: ; --tw-hue-rotate: ; --tw-invert: ; --tw-saturate: ; --tw-sepia: ; --tw-drop-shadow: ; --tw-backdrop-blur: ; --tw-backdrop-brightness: ; --tw-backdrop-contrast: ; --tw-backdrop-grayscale: ; --tw-backdrop-hue-rotate: ; --tw-backdrop-invert: ; --tw-backdrop-opacity: ; --tw-backdrop-saturate: ; --tw-backdrop-sepia: ; --tw-contain-size: ; --tw-contain-layout: ; --tw-contain-paint: ; --tw-contain-style: ; }
+
+*, ::after, ::before { box-sizing: border-box; border-width: 0px; border-style: solid; border-color: rgb(229, 231, 235); }
+
+::after, ::before { --tw-content: ''; }
+
+:host, html { line-height: 1.5; text-size-adjust: 100%; tab-size: 4; font-family: Inter, sans-serif; font-feature-settings: normal; font-variation-settings: normal; -webkit-tap-highlight-color: transparent; }
+
+body { margin: 0px; line-height: inherit; }
+
+hr { height: 0px; color: inherit; border-top-width: 1px; }
+
+abbr:where([title]) { text-decoration: underline dotted; }
+
+h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+
+a { color: inherit; text-decoration: inherit; }
+
+b, strong { font-weight: bolder; }
+
+code, kbd, pre, samp { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; font-feature-settings: normal; font-variation-settings: normal; font-size: 1em; }
+
+small { font-size: 80%; }
+
+sub, sup { font-size: 75%; line-height: 0; position: relative; vertical-align: baseline; }
+
+sub { bottom: -0.25em; }
+
+sup { top: -0.5em; }
+
+table { text-indent: 0px; border-color: inherit; border-collapse: collapse; }
+
+button, input, optgroup, select, textarea { font-family: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; letter-spacing: inherit; color: inherit; margin: 0px; padding: 0px; }
+
+button, select { text-transform: none; }
+
+button, input:where([type="button"]), input:where([type="reset"]), input:where([type="submit"]) { appearance: button; background-color: transparent; background-image: none; }
+
+progress { vertical-align: baseline; }
+
+::-webkit-inner-spin-button, ::-webkit-outer-spin-button { height: auto; }
+
+[type="search"] { appearance: textfield; outline-offset: -2px; }
+
+::-webkit-search-decoration { appearance: none; }
+
+::-webkit-file-upload-button { appearance: button; font: inherit; }
+
+summary { display: list-item; }
+
+blockquote, dd, dl, figure, h1, h2, h3, h4, h5, h6, hr, p, pre { margin: 0px; }
+
+fieldset { margin: 0px; padding: 0px; }
+
+legend { padding: 0px; }
+
+menu, ol, ul { list-style: none; margin: 0px; padding: 0px; }
+
+dialog { padding: 0px; }
+
+textarea { resize: vertical; }
+
+input::placeholder, textarea::placeholder { opacity: 1; color: rgb(156, 163, 175); }
+
+[role="button"], button { cursor: pointer; }
+
+:disabled { cursor: default; }
+
+audio, canvas, embed, iframe, img, object, svg, video { display: block; vertical-align: middle; }
+
+img, video { max-width: 100%; height: auto; }
+
+[hidden]:where(:not([hidden="until-found"])) { display: none; }
+
+.pointer-events-none { pointer-events: none; }
+
+.fixed { position: fixed; }
+
+.absolute { position: absolute; }
+
+.sticky { position: sticky; }
+
+.inset-0 { inset: 0px; }
+
+.inset-x-0 { left: 0px; right: 0px; }
+
+.bottom-0 { bottom: 0px; }
+
+.left-1\/2 { left: 50%; }
+
+.top-0 { top: 0px; }
+
+.top-20 { top: 5rem; }
+
+.z-40 { z-index: 40; }
+
+.z-50 { z-index: 50; }
+
+.mx-auto { margin-left: auto; margin-right: auto; }
+
+.mb-1 { margin-bottom: 0.25rem; }
+
+.mb-1\.5 { margin-bottom: 0.375rem; }
+
+.mb-2 { margin-bottom: 0.5rem; }
+
+.mb-3 { margin-bottom: 0.75rem; }
+
+.ml-1 { margin-left: 0.25rem; }
+
+.mt-0\.5 { margin-top: 0.125rem; }
+
+.mt-1 { margin-top: 0.25rem; }
+
+.mt-2 { margin-top: 0.5rem; }
+
+.block { display: block; }
+
+.flex { display: flex; }
+
+.grid { display: grid; }
+
+.hidden { display: none; }
+
+.aspect-\[3\/4\] { aspect-ratio: 3 / 4; }
+
+.h-11 { height: 2.75rem; }
+
+.h-2 { height: 0.5rem; }
+
+.h-5 { height: 1.25rem; }
+
+.h-6 { height: 1.5rem; }
+
+.h-8 { height: 2rem; }
+
+.h-full { height: 100%; }
+
+.h-2\.5 { height: 0.625rem; }
+
+.h-4 { height: 1rem; }
+
+.max-h-\[620px\] { max-height: 620px; }
+
+.max-h-\[65vh\] { max-height: 65vh; }
+
+.max-h-\[90vh\] { max-height: 90vh; }
+
+.w-11 { width: 2.75rem; }
+
+.w-2 { width: 0.5rem; }
+
+.w-20 { width: 5rem; }
+
+.w-5 { width: 1.25rem; }
+
+.w-6 { width: 1.5rem; }
+
+.w-8 { width: 2rem; }
+
+.w-full { width: 100%; }
+
+.w-2\.5 { width: 0.625rem; }
+
+.w-4 { width: 1rem; }
+
+.min-w-0 { min-width: 0px; }
+
+.max-w-3xl { max-width: 48rem; }
+
+.max-w-\[92vw\] { max-width: 92vw; }
+
+.max-w-lg { max-width: 32rem; }
+
+.max-w-md { max-width: 28rem; }
+
+.max-w-sm { max-width: 24rem; }
+
+.max-w-\[88px\] { max-width: 88px; }
+
+.flex-1 { flex: 1 1 0%; }
+
+.shrink-0 { flex-shrink: 0; }
+
+.-translate-x-1\/2 { --tw-translate-x: -50%; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+
+.translate-y-\[-10px\] { --tw-translate-y: -10px; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+
+@keyframes ping { 
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+
+.animate-ping { animation: 1s cubic-bezier(0, 0, 0.2, 1) 0s infinite normal none running ping; }
+
+@keyframes pulse { 
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse { animation: 2s cubic-bezier(0.4, 0, 0.6, 1) 0s infinite normal none running pulse; }
+
+.cursor-pointer { cursor: pointer; }
+
+.cursor-default { cursor: default; }
+
+.select-none { user-select: none; }
+
+.list-decimal { list-style-type: decimal; }
+
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0px, 1fr)); }
+
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+
+.grid-cols-4 { grid-template-columns: repeat(4, minmax(0px, 1fr)); }
+
+.flex-col { flex-direction: column; }
+
+.flex-wrap { flex-wrap: wrap; }
+
+.items-end { align-items: flex-end; }
+
+.items-center { align-items: center; }
+
+.items-baseline { align-items: baseline; }
+
+.justify-center { justify-content: center; }
+
+.justify-between { justify-content: space-between; }
+
+.gap-1 { gap: 0.25rem; }
+
+.gap-1\.5 { gap: 0.375rem; }
+
+.gap-2 { gap: 0.5rem; }
+
+.gap-2\.5 { gap: 0.625rem; }
+
+.gap-3 { gap: 0.75rem; }
+
+.space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.375rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.375rem * var(--tw-space-y-reverse)); }
+
+.space-y-2 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.5rem * var(--tw-space-y-reverse)); }
+
+.space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.625rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.625rem * var(--tw-space-y-reverse)); }
+
+.space-y-3 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.75rem * var(--tw-space-y-reverse)); }
+
+.space-y-4 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(1rem * var(--tw-space-y-reverse)); }
+
+.space-y-5 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(1.25rem * var(--tw-space-y-reverse)); }
+
+.space-y-1 > :not([hidden]) ~ :not([hidden]) { --tw-space-y-reverse: 0; margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse))); margin-bottom: calc(0.25rem * var(--tw-space-y-reverse)); }
+
+.divide-y > :not([hidden]) ~ :not([hidden]) { --tw-divide-y-reverse: 0; border-top-width: calc(1px * calc(1 - var(--tw-divide-y-reverse))); border-bottom-width: calc(1px * var(--tw-divide-y-reverse)); }
+
+.divide-slate-100 > :not([hidden]) ~ :not([hidden]) { --tw-divide-opacity: 1; border-color: rgb(241 245 249 / var(--tw-divide-opacity, 1)); }
+
+.self-end { align-self: flex-end; }
+
+.overflow-hidden { overflow: hidden; }
+
+.overflow-y-auto { overflow-y: auto; }
+
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.whitespace-pre-wrap { white-space: pre-wrap; }
+
+.rounded { border-radius: 0.25rem; }
+
+.rounded-2xl { border-radius: 1rem; }
+
+.rounded-3xl { border-radius: 1.5rem; }
+
+.rounded-full { border-radius: 9999px; }
+
+.rounded-lg { border-radius: 0.5rem; }
+
+.rounded-xl { border-radius: 0.75rem; }
+
+.rounded-md { border-radius: 0.375rem; }
+
+.rounded-t-3xl { border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
+
+.border { border-width: 1px; }
+
+.border-2 { border-width: 2px; }
+
+.border-4 { border-width: 4px; }
+
+.border-\[3px\] { border-width: 3px; }
+
+.border-b { border-bottom-width: 1px; }
+
+.border-b-4 { border-bottom-width: 4px; }
+
+.border-t { border-top-width: 1px; }
+
+.border-dashed { border-style: dashed; }
+
+.border-blue-200 { --tw-border-opacity: 1; border-color: rgb(191 219 254 / var(--tw-border-opacity, 1)); }
+
+.border-blue-700 { --tw-border-opacity: 1; border-color: rgb(29 78 216 / var(--tw-border-opacity, 1)); }
+
+.border-blue-800\/80 { border-color: rgba(30, 64, 175, 0.8); }
+
+.border-slate-200 { --tw-border-opacity: 1; border-color: rgb(226 232 240 / var(--tw-border-opacity, 1)); }
+
+.border-slate-300 { --tw-border-opacity: 1; border-color: rgb(203 213 225 / var(--tw-border-opacity, 1)); }
+
+.border-smBlue { --tw-border-opacity: 1; border-color: rgb(30 58 138 / var(--tw-border-opacity, 1)); }
+
+.border-smYellow { --tw-border-opacity: 1; border-color: rgb(250 204 21 / var(--tw-border-opacity, 1)); }
+
+.border-white { --tw-border-opacity: 1; border-color: rgb(255 255 255 / var(--tw-border-opacity, 1)); }
+
+.border-white\/25 { border-color: rgba(255, 255, 255, 0.25); }
+
+.border-yellow-400 { --tw-border-opacity: 1; border-color: rgb(250 204 21 / var(--tw-border-opacity, 1)); }
+
+.border-slate-400 { --tw-border-opacity: 1; border-color: rgb(148 163 184 / var(--tw-border-opacity, 1)); }
+
+.border-smBlueDark { --tw-border-opacity: 1; border-color: rgb(23 37 84 / var(--tw-border-opacity, 1)); }
+
+.border-smYellow\/60 { border-color: rgba(250, 204, 21, 0.6); }
+
+.bg-\[\#25D366\] { --tw-bg-opacity: 1; background-color: rgb(37 211 102 / var(--tw-bg-opacity, 1)); }
+
+.bg-blue-50 { --tw-bg-opacity: 1; background-color: rgb(239 246 255 / var(--tw-bg-opacity, 1)); }
+
+.bg-blue-50\/70 { background-color: rgba(239, 246, 255, 0.7); }
+
+.bg-blue-800 { --tw-bg-opacity: 1; background-color: rgb(30 64 175 / var(--tw-bg-opacity, 1)); }
+
+.bg-red-50 { --tw-bg-opacity: 1; background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1)); }
+
+.bg-slate-100 { --tw-bg-opacity: 1; background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1)); }
+
+.bg-slate-200 { --tw-bg-opacity: 1; background-color: rgb(226 232 240 / var(--tw-bg-opacity, 1)); }
+
+.bg-slate-400 { --tw-bg-opacity: 1; background-color: rgb(148 163 184 / var(--tw-bg-opacity, 1)); }
+
+.bg-slate-50 { --tw-bg-opacity: 1; background-color: rgb(248 250 252 / var(--tw-bg-opacity, 1)); }
+
+.bg-slate-900 { --tw-bg-opacity: 1; background-color: rgb(15 23 42 / var(--tw-bg-opacity, 1)); }
+
+.bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.6); }
+
+.bg-slate-900\/70 { background-color: rgba(15, 23, 42, 0.7); }
+
+.bg-smBlue { --tw-bg-opacity: 1; background-color: rgb(30 58 138 / var(--tw-bg-opacity, 1)); }
+
+.bg-smBlueDark\/10 { background-color: rgba(23, 37, 84, 0.1); }
+
+.bg-smBlueDark\/70 { background-color: rgba(23, 37, 84, 0.7); }
+
+.bg-smYellow { --tw-bg-opacity: 1; background-color: rgb(250 204 21 / var(--tw-bg-opacity, 1)); }
+
+.bg-smYellow\/20 { background-color: rgba(250, 204, 21, 0.2); }
+
+.bg-white { --tw-bg-opacity: 1; background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1)); }
+
+.bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
+
+.bg-white\/90 { background-color: rgba(255, 255, 255, 0.9); }
+
+.bg-black\/60 { background-color: rgba(0, 0, 0, 0.6); }
+
+.bg-blue-100 { --tw-bg-opacity: 1; background-color: rgb(219 234 254 / var(--tw-bg-opacity, 1)); }
+
+.bg-smBlueDark { --tw-bg-opacity: 1; background-color: rgb(23 37 84 / var(--tw-bg-opacity, 1)); }
+
+.bg-smYellow\/25 { background-color: rgba(250, 204, 21, 0.25); }
+
+.bg-emerald-400 { --tw-bg-opacity: 1; background-color: rgb(52 211 153 / var(--tw-bg-opacity, 1)); }
+
+.bg-gradient-to-r { background-image: linear-gradient(to right, var(--tw-gradient-stops)); }
+
+.from-smBlueDark { --tw-gradient-from: #172554 var(--tw-gradient-from-position); --tw-gradient-to: rgb(23 37 84 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+.from-smYellow { --tw-gradient-from: #FACC15 var(--tw-gradient-from-position); --tw-gradient-to: rgb(250 204 21 / 0) var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
+
+.via-smBlue { --tw-gradient-to: rgb(30 58 138 / 0)  var(--tw-gradient-to-position); --tw-gradient-stops: var(--tw-gradient-from), #1E3A8A var(--tw-gradient-via-position), var(--tw-gradient-to); }
+
+.to-blue-800 { --tw-gradient-to: #1e40af var(--tw-gradient-to-position); }
+
+.to-yellow-300 { --tw-gradient-to: #fde047 var(--tw-gradient-to-position); }
+
+.fill-current { fill: currentcolor; }
+
+.p-0 { padding: 0px; }
+
+.p-1 { padding: 0.25rem; }
+
+.p-2 { padding: 0.5rem; }
+
+.p-3 { padding: 0.75rem; }
+
+.p-3\.5 { padding: 0.875rem; }
+
+.p-4 { padding: 1rem; }
+
+.p-5 { padding: 1.25rem; }
+
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+
+.px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+
+.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+
+.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+
+.py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+
+.py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+
+.py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+
+.pb-24 { padding-bottom: 6rem; }
+
+.pb-3 { padding-bottom: 0.75rem; }
+
+.pl-4 { padding-left: 1rem; }
+
+.pt-1 { padding-top: 0.25rem; }
+
+.pt-2 { padding-top: 0.5rem; }
+
+.pt-3 { padding-top: 0.75rem; }
+
+.pt-4 { padding-top: 1rem; }
+
+.text-center { text-align: center; }
+
+.font-sans { font-family: Inter, sans-serif; }
+
+.text-2xl { font-size: 1.5rem; line-height: 2rem; }
+
+.text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+
+.text-\[11px\] { font-size: 11px; }
+
+.text-base { font-size: 1rem; line-height: 1.5rem; }
+
+.text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+
+.text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+
+.text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+
+.text-xs { font-size: 0.75rem; line-height: 1rem; }
+
+.text-\[10px\] { font-size: 10px; }
+
+.font-black { font-weight: 900; }
+
+.font-bold { font-weight: 700; }
+
+.font-extrabold { font-weight: 800; }
+
+.font-medium { font-weight: 500; }
+
+.font-semibold { font-weight: 600; }
+
+.uppercase { text-transform: uppercase; }
+
+.leading-none { line-height: 1; }
+
+.leading-relaxed { line-height: 1.625; }
+
+.tracking-\[0\.4em\] { letter-spacing: 0.4em; }
+
+.tracking-tight { letter-spacing: -0.025em; }
+
+.tracking-wider { letter-spacing: 0.05em; }
+
+.tracking-widest { letter-spacing: 0.1em; }
+
+.text-slate-800 { --tw-text-opacity: 1; color: rgb(30 41 59 / var(--tw-text-opacity, 1)); }
+
+.text-amber-500 { --tw-text-opacity: 1; color: rgb(245 158 11 / var(--tw-text-opacity, 1)); }
+
+.text-blue-100 { --tw-text-opacity: 1; color: rgb(219 234 254 / var(--tw-text-opacity, 1)); }
+
+.text-blue-200 { --tw-text-opacity: 1; color: rgb(191 219 254 / var(--tw-text-opacity, 1)); }
+
+.text-emerald-600 { --tw-text-opacity: 1; color: rgb(5 150 105 / var(--tw-text-opacity, 1)); }
+
+.text-red-600 { --tw-text-opacity: 1; color: rgb(220 38 38 / var(--tw-text-opacity, 1)); }
+
+.text-slate-400 { --tw-text-opacity: 1; color: rgb(148 163 184 / var(--tw-text-opacity, 1)); }
+
+.text-slate-500 { --tw-text-opacity: 1; color: rgb(100 116 139 / var(--tw-text-opacity, 1)); }
+
+.text-slate-600 { --tw-text-opacity: 1; color: rgb(71 85 105 / var(--tw-text-opacity, 1)); }
+
+.text-slate-700 { --tw-text-opacity: 1; color: rgb(51 65 85 / var(--tw-text-opacity, 1)); }
+
+.text-smBlue { --tw-text-opacity: 1; color: rgb(30 58 138 / var(--tw-text-opacity, 1)); }
+
+.text-smBlueDark { --tw-text-opacity: 1; color: rgb(23 37 84 / var(--tw-text-opacity, 1)); }
+
+.text-smBlueDark\/80 { color: rgba(23, 37, 84, 0.8); }
+
+.text-smYellow { --tw-text-opacity: 1; color: rgb(250 204 21 / var(--tw-text-opacity, 1)); }
+
+.text-white { --tw-text-opacity: 1; color: rgb(255 255 255 / var(--tw-text-opacity, 1)); }
+
+.underline { text-decoration-line: underline; }
+
+.opacity-0 { opacity: 0; }
+
+.opacity-15 { opacity: 0.15; }
+
+.shadow { --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1); --tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+
+.shadow-2xl { --tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); --tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+
+.shadow-\[0_-4px_15px_rgba\(0\,0\,0\,0\.06\)\] { --tw-shadow: 0 -4px 15px rgba(0,0,0,0.06); --tw-shadow-colored: 0 -4px 15px var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+
+.shadow-inner { --tw-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05); --tw-shadow-colored: inset 0 2px 4px 0 var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+
+.shadow-lg { --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+
+.shadow-md { --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+
+.shadow-sm { --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color); box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow); }
+
+.transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+
+.transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+
+.transition-transform { transition-property: transform; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+
+.duration-300 { transition-duration: 300ms; }
+
+.hover\:bg-\[\#20bd5a\]:hover { --tw-bg-opacity: 1; background-color: rgb(32 189 90 / var(--tw-bg-opacity, 1)); }
+
+.hover\:bg-blue-800:hover { --tw-bg-opacity: 1; background-color: rgb(30 64 175 / var(--tw-bg-opacity, 1)); }
+
+.hover\:bg-red-100:hover { --tw-bg-opacity: 1; background-color: rgb(254 226 226 / var(--tw-bg-opacity, 1)); }
+
+.hover\:bg-slate-100:hover { --tw-bg-opacity: 1; background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1)); }
+
+.hover\:bg-slate-200:hover { --tw-bg-opacity: 1; background-color: rgb(226 232 240 / var(--tw-bg-opacity, 1)); }
+
+.hover\:bg-slate-300:hover { --tw-bg-opacity: 1; background-color: rgb(203 213 225 / var(--tw-bg-opacity, 1)); }
+
+.hover\:bg-smBlueDark:hover { --tw-bg-opacity: 1; background-color: rgb(23 37 84 / var(--tw-bg-opacity, 1)); }
+
+.hover\:bg-smBlueDark\/20:hover { background-color: rgba(23, 37, 84, 0.2); }
+
+.hover\:bg-smYellowDark:hover { --tw-bg-opacity: 1; background-color: rgb(234 179 8 / var(--tw-bg-opacity, 1)); }
+
+.hover\:bg-white:hover { --tw-bg-opacity: 1; background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1)); }
+
+.hover\:bg-white\/25:hover { background-color: rgba(255, 255, 255, 0.25); }
+
+.hover\:bg-red-50:hover { --tw-bg-opacity: 1; background-color: rgb(254 242 242 / var(--tw-bg-opacity, 1)); }
+
+.hover\:text-red-500:hover { --tw-text-opacity: 1; color: rgb(239 68 68 / var(--tw-text-opacity, 1)); }
+
+.focus\:border-smBlue:focus { --tw-border-opacity: 1; border-color: rgb(30 58 138 / var(--tw-border-opacity, 1)); }
+
+.focus\:bg-white:focus { --tw-bg-opacity: 1; background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1)); }
+
+.focus\:outline-none:focus { outline: transparent solid 2px; outline-offset: 2px; }
+
+.focus\:ring-2:focus { --tw-ring-offset-shadow: var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color); --tw-ring-shadow: var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color); box-shadow: var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000); }
+
+.focus\:ring-smBlue:focus { --tw-ring-opacity: 1; --tw-ring-color: rgb(30 58 138 / var(--tw-ring-opacity, 1)); }
+
+.active\:scale-95:active { --tw-scale-x: .95; --tw-scale-y: .95; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+
+.active\:scale-\[0\.99\]:active { --tw-scale-x: 0.99; --tw-scale-y: 0.99; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+
+.disabled\:bg-slate-100:disabled { --tw-bg-opacity: 1; background-color: rgb(241 245 249 / var(--tw-bg-opacity, 1)); }
+
+.disabled\:text-slate-800:disabled { --tw-text-opacity: 1; color: rgb(30 41 59 / var(--tw-text-opacity, 1)); }
+
+.disabled\:opacity-90:disabled { opacity: 0.9; }
+
+.group[open] .group-open\:rotate-180 { --tw-rotate: 180deg; transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y)); }
+
+@media (min-width: 640px) {
+  .sm\:col-span-2 { grid-column: span 2 / span 2; }
+  .sm\:inline { display: inline; }
+  .sm\:hidden { display: none; }
+  .sm\:aspect-\[4\/4\.5\] { aspect-ratio: 4 / 4.5; }
+  .sm\:h-12 { height: 3rem; }
+  .sm\:w-12 { width: 3rem; }
+  .sm\:w-36 { width: 9rem; }
+  .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0px, 1fr)); }
+  .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0px, 1fr)); }
+  .sm\:flex-row { flex-direction: row; }
+  .sm\:items-center { align-items: center; }
+  .sm\:gap-3 { gap: 0.75rem; }
+  .sm\:self-center { align-self: center; }
+  .sm\:rounded-3xl { border-radius: 1.5rem; }
+  .sm\:p-3 { padding: 0.75rem; }
+  .sm\:p-4 { padding: 1rem; }
+  .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+  .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+  .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+  .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+}
+
+@media (min-width: 768px) {
+  .md\:block { display: block; }
+  .md\:hidden { display: none; }
+  .md\:pb-10 { padding-bottom: 2.5rem; }
+}
+------MultipartBoundary--QMnT2aMoOI2ZBNkfS5JbcIgdv9JSuvDKpIhp44nqA5----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: cid:css-68f82f44-f22b-4647-ac7f-7a00f21561b4@mhtml.blink
+
+@charset "utf-8";
+
+body { font-family: Inter, sans-serif; background-color: rgb(241, 245, 249); -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; }
+
+body:not(.mister-mode) .mister-only { display: none !important; }
+
+.pitch-container { background: repeating-linear-gradient(0deg, rgb(22, 163, 74), rgb(22, 163, 74) 10%, rgb(21, 128, 61) 10%, rgb(21, 128, 61) 20%); position: relative; overflow: hidden; touch-action: none; user-select: none; }
+
+.player-token { position: absolute; transform: translate(-50%, -50%); transition: transform 0.08s ease-out, box-shadow 0.15s; touch-action: none; z-index: 10; }
+
+body.mister-mode .player-token { cursor: grab; }
+
+.player-token.dragging { cursor: grabbing; transform: translate(-50%, -50%) scale(1.15); z-index: 50; transition: none; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.no-scrollbar { scrollbar-width: none; }
+------MultipartBoundary--QMnT2aMoOI2ZBNkfS5JbcIgdv9JSuvDKpIhp44nqA5----
+Content-Type: text/html
+Content-ID: <frame-499EDA66F546D4DDF2677E2D0A96D2E1@mhtml.blink>
+Content-Transfer-Encoding: binary
+
+<!DOCTYPE html><html class="nl-narrow" style="--nl-vw: 384px; --nl-vh: 726px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" type="text/css" href="cid:css-780f4c0e-de9f-40da-8e5c-d02d10d11494@mhtml.blink" /><meta name="color-scheme" content="dark"></head><body>
+      <div class="nl-wrap">
+        <section class="nl-card" id="nl-card" aria-label="Build your own site on Netlify">
+          <button type="button" class="nl-icon-btn nl-tap nl-card-close" id="nl-card-close" aria-label="Close"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4.5 4.5 11.5 11.5M11.5 4.5 4.5 11.5"></path></svg></button>
+          <h2><em>Build your own site with Netlify</em></h2>
+          <p>Describe what you want, and an AI agent designs, builds and deploys it in minutes.</p>
+          <form class="nl-prompt" action="https://app.netlify.com/start" method="get" target="_blank" rel="noopener">
+            <textarea name="prompt" rows="2" required="" maxlength="300" autocomplete="off" enterkeyhint="go" placeholder="A shop for my handmade surfboards…" aria-label="Describe the site you want to build"></textarea>
+            <button type="submit" class="nl-send nl-tap" aria-label="Build this site"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12.75v-9.5M3.9 7.35 8 3.25l4.1 4.1"></path></svg></button>
+            
+            
+            
+            
+            
+            
+          </form>
+          <div class="nl-or"><span>or</span></div>
+          <a class="nl-drop" href="https://app.netlify.com/drop?utm_source=netlify_badge&amp;utm_campaign=loops&amp;utm_medium=owned&amp;utm_content=drop&amp;utm_id=e4ccf365-5bf9-4d55-8c51-1a731d1482c5" target="_blank" rel="noopener">
+            <span>Drop a site you already have</span><span class="nl-arrow" aria-hidden="true">→</span>
+          </a>
+          
+        </section>
+        <button type="button" class="nl-badge" id="nl-badge" aria-expanded="false" aria-controls="nl-card" aria-label="Powered by Netlify — build your own site">
+          <svg width="18" height="18" viewBox="-45.625 -47.625 456.25 456.25" fill="none" aria-hidden="true">
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M122.608 207.222V298.975C122.608 301.415 123.574 303.775 125.317 305.518L177.467 357.668C181.06 361.261 186.932 361.261 190.525 357.668L232.675 315.519C236.268 311.926 236.268 306.053 232.675 302.434L133.119 202.878C129.231 198.99 122.608 201.726 122.608 207.222Z" fill="white"></path>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M232.675 44.8449L190.525 2.69468C186.932 -0.898228 181.06 -0.898228 177.467 2.69468L125.317 54.846C123.574 56.5889 122.608 58.922 122.608 61.362V153.115C122.608 158.584 129.231 161.346 133.119 157.459L232.675 57.9031C236.268 54.3101 236.268 48.4385 232.675 44.8187V44.8449Z" fill="white"></path>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M307.482 126.543L151.056 174.243C145.238 176.012 145.238 184.243 151.056 186.013L307.482 233.713C310.726 234.705 314.319 233.82 316.706 231.407L361.483 186.629C365.076 183.036 365.076 177.165 361.483 173.545L316.706 128.767C314.292 126.354 310.753 125.469 307.482 126.462V126.515V126.543Z" fill="white"></path>
+    <path d="M48.6878 131.481L6.52195 173.647C2.91992 177.249 2.91992 183.089 6.52195 186.691L48.6883 228.857C52.2903 232.459 58.1302 232.459 61.7322 228.857L103.898 186.691C107.5 183.089 107.5 177.249 103.898 173.647L61.7317 131.481C58.1297 127.879 52.2899 127.879 48.6878 131.481Z" fill="white"></path></svg>
+          <span><span class="nl-badge-label">Powered by</span> <span class="nl-badge-brand">Netlify</span></span>
+        </button>
+      </div>
+      
+    </body></html>
+------MultipartBoundary--QMnT2aMoOI2ZBNkfS5JbcIgdv9JSuvDKpIhp44nqA5----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: cid:css-780f4c0e-de9f-40da-8e5c-d02d10d11494@mhtml.blink
+
+@charset "utf-8";
+
+:root { --nl-vw: 384px; --nl-vh: 726px; }
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0px; padding: 0px; background: transparent; overflow: hidden; }
+
+body { display: flex; align-items: flex-end; justify-content: flex-end; height: 100vh; padding: 8px 18px 18px 8px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.5; color: rgb(244, 249, 249); -webkit-font-smoothing: antialiased; }
+
+.nl-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; width: max-content; max-width: calc(var(--nl-vw,100vw) - 26px); }
+
+button { font-family: inherit; cursor: pointer; }
+
+:focus-visible { outline: rgb(50, 230, 226) solid 2px; outline-offset: 2px; border-radius: 6px; }
+
+.nl-icon-btn { position: relative; flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid transparent; background: transparent; color: rgb(213, 227, 230); transition: background 0.15s, color 0.15s; }
+
+.nl-icon-btn:hover { background: rgba(255, 255, 255, 0.08); color: rgb(244, 249, 249); }
+
+.nl-tap::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: max(100%, 44px); height: max(100%, 44px); }
+
+@keyframes nl-rise { 
+  0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  100% { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition: none !important; }
+}
+
+.nl-card { position: relative; display: none; width: min(340px,calc(var(--nl-vw,100vw) - 26px)); max-height: calc(var(--nl-vh,100vh) - 84px); overflow-y: auto; background: linear-gradient(rgb(19, 40, 50) 0%, rgb(14, 30, 37) 100%); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 18px; padding: 18px; transform-origin: right bottom; animation: 0.3s cubic-bezier(0.34, 1.4, 0.4, 1) 0s 1 normal both running nl-rise; }
+
+.nl-card.open { display: block; }
+
+.nl-card-close { position: absolute; top: 10px; right: 10px; }
+
+.nl-card h2 { margin: 0px; padding-right: 30px; font-size: 16px; font-weight: 750; letter-spacing: -0.015em; line-height: 1.35; }
+
+.nl-card h2 em { font-style: normal; background: linear-gradient(90deg, rgb(50, 230, 226), rgb(77, 124, 254), rgb(154, 107, 255)) text; -webkit-text-fill-color: transparent; color: transparent; }
+
+.nl-card p { margin: 8px 0px 0px; font-size: 12.5px; color: rgb(213, 227, 230); }
+
+.nl-prompt { position: relative; margin-top: 14px; background: rgb(16, 34, 43); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 14px; padding: 10px 12px; transition: border-color 0.15s, box-shadow 0.15s; }
+
+.nl-prompt:focus-within { border-color: rgb(5, 189, 186); box-shadow: rgba(5, 189, 186, 0.18) 0px 0px 0px 3px; }
+
+.nl-prompt textarea { display: block; width: 100%; height: 38px; resize: none; border: 0px; outline: none; background: transparent; color: rgb(244, 249, 249); font-style: inherit; font-variant: inherit; font-weight: inherit; font-stretch: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-size: 13px; line-height: 19px; padding: 0px 28px 0px 0px; }
+
+.nl-prompt textarea::placeholder { color: rgb(169, 189, 194); }
+
+.nl-send { position: absolute; right: 9px; bottom: 9px; width: 24px; height: 24px; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; border: 0px; border-radius: 50%; background: rgb(5, 189, 186); color: rgb(2, 25, 27); transition: background 0.15s; }
+
+.nl-send:hover { background: rgb(50, 230, 226); }
+
+@media (pointer: coarse) {
+  .nl-prompt textarea { font-size: 16px; line-height: 21px; height: 42px; }
+}
+
+.nl-or { display: flex; align-items: center; gap: 10px; margin: 12px 0px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(169, 189, 194); }
+
+.nl-or::before, .nl-or::after { content: ""; flex: 1 1 0%; height: 1px; background: rgba(255, 255, 255, 0.09); }
+
+.nl-drop { display: flex; align-items: center; justify-content: space-between; gap: 6px; text-decoration: none; background: rgb(27, 58, 69); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 10px; padding: 10px 12px; font-size: 13px; font-weight: 600; color: rgb(207, 224, 227); transition: background 0.15s, color 0.15s, border-color 0.15s; }
+
+.nl-drop:hover { background: rgb(34, 71, 83); color: rgb(244, 249, 249); border-color: rgba(50, 230, 226, 0.3); }
+
+.nl-drop .nl-arrow { transition: transform 0.18s cubic-bezier(0.34, 1.4, 0.4, 1); }
+
+.nl-drop:hover .nl-arrow { transform: translateX(3px); }
+
+.nl-badge { display: flex; align-items: center; gap: 9px; white-space: nowrap; border: 1px solid rgba(255, 255, 255, 0.09); background: linear-gradient(rgb(20, 43, 52), rgb(14, 30, 37)); color: rgb(244, 249, 249); border-radius: 999px; padding: 9px 14px 9px 11px; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; transition: border-color 0.2s; }
+
+.nl-badge:hover { border-color: rgba(50, 230, 226, 0.26); }
+
+.nl-hide { display: block; width: 100%; margin-top: 10px; border: 0px; background: transparent; color: rgb(169, 189, 194); font-size: 11.5px; font-weight: 600; padding: 4px; border-radius: 8px; transition: color 0.15s; }
+
+.nl-hide:hover { color: rgb(213, 227, 230); text-decoration: underline; }
+
+.nl-badge-label { color: rgb(213, 227, 230); font-weight: 500; }
+
+.nl-badge-brand { font-weight: 750; }
+------MultipartBoundary--QMnT2aMoOI2ZBNkfS5JbcIgdv9JSuvDKpIhp44nqA5------
