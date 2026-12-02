@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>San Marco Under 10 - Gestione Squadra</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Firebase SDK (Compat per single-file HTML senza bundler) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        smYellow: '#FACC15',
+                        smYellowDark: '#EAB308',
+                        smBlue: '#1E3A8A',
+                        smBlueDark: '#172554',
+                        smBlueLight: '#2563EB',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Stili personalizzati per campo da calcio, modali e gestione permessi */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F1F5F9;
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: contain;
+        }
+
+        /* Nasconde automaticamente controlli riservati al Mister quando in Modalità Genitori */
+        body:not(.mister-mode) .mister-only {
+            display: none !important;
+        }
+
+        /* Campo da Calcio a 7 */
+        .pitch-container {
+            background: repeating-linear-gradient(
+                0deg,
+                #16a34a,
+                #16a34a 10%,
+                #15803d 10%,
+                #15803d 20%
+            );
+            position: relative;
+            overflow: hidden;
+            touch-action: none;
+            user-select: none;
+        }
+
+        /* Pedina giocatore */
+        .player-token {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            transition: transform 0.08s ease-out, box-shadow 0.15s ease;
+            touch-action: none;
+            z-index: 10;
+        }
+
+        body.mister-mode .player-token {
+            cursor: grab;
+        }
+
+        .player-token.dragging {
+            cursor: grabbing;
+            transform: translate(-50%, -50%) scale(1.15);
+            z-index: 50;
+            transition: none;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Nasconde eventuale badge/banner nero o card "Build your own site with Netlify" / "Powered by Netlify" */
+        #netlify-identity-widget,
+        [data-netlify-deploy-id],
+        iframe[src*="netlify"],
+        a[href*="app.netlify.com"][style*="fixed"],
+        netlify-badge,
+        [class*="netlify-badge"],
+        [id*="netlify-badge"] {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-24 md:pb-10">
+
+    <!-- INTESTAZIONE GIALLOBLÙ -->
+    <header class="bg-gradient-to-r from-smBlueDark via-smBlue to-blue-800 text-white shadow-lg sticky top-0 z-40 border-b-4 border-smYellow">
+        <div class="max-w-3xl mx-auto px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2">
+            <!-- Stemma & Titolo -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-smYellow p-1 shadow-md flex items-center justify-center shrink-0 border-2 border-white">
+                    <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 4L10 12V30C10 45.5 19.4 56.8 32 60C44.6 56.8 54 45.5 54 30V12L32 4Z" fill="#1E3A8A" stroke="#172554" stroke-width="2"/>
+                        <path d="M14 38L48 14L51 20L17 44L14 38Z" fill="#FACC15" opacity="0.35"/>
+                        <path d="M22 25L26 19L32 23L38 19L42 25H22Z" fill="#FACC15"/>
+                        <circle cx="32" cy="34" r="8" fill="#FACC15"/>
+                        <circle cx="29.5" cy="32.5" r="1.3" fill="#1E3A8A"/>
+                        <circle cx="34.5" cy="32.5" r="1.3" fill="#1E3A8A"/>
+                        <path d="M30 36.5Q32 38.5 34 36.5" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round"/>
+                        <circle cx="32" cy="49" r="4.5" fill="#FFFFFF" stroke="#FACC15" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <h1 class="text-lg sm:text-xl font-black tracking-tight text-white leading-none truncate">SAN MARCO</h1>
+                        <span class="bg-smYellow text-smBlueDark text-[11px] font-extrabold px-2 py-0.5 rounded-full uppercase shrink-0">U10</span>
+                    </div>
+                    <!-- Stato Sincronizzazione Cloud -->
+                    <div class="flex items-center gap-1.5 mt-1">
+                        <span id="sync-dot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+                        <span id="sync-label" class="text-[11px] text-blue-200 font-semibold truncate">Memoria Locale</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controlli Modalità Mister & Impostazioni Cloud -->
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="handleMisterToggle()" id="mister-toggle-btn"
+                    class="px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition shadow-xs bg-white/15 hover:bg-white/25 text-white border border-white/25">
+                    <span id="mister-lock-icon">🔒</span>
+                    <span id="mister-btn-text" class="hidden sm:inline">Sblocca Mister</span>
+                    <span id="mister-btn-text-mob" class="sm:hidden">Mister</span>
+                </button>
+
+                <button onclick="openSettingsModal()" title="Impostazioni Cloud & PIN"
+                    class="p-2 rounded-xl bg-smBlueDark/70 hover:bg-smBlueDark text-smYellow border border-blue-700 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra Navigazione Desktop -->
+        <div class="hidden md:block bg-smBlueDark/70 border-t border-blue-800/80">
+            <div class="max-w-3xl mx-auto px-4 py-1.5 flex items-center gap-2">
+                <button onclick="switchTab('rosa')" id="desk-tab-rosa" class="nav-btn-desk px-4 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-smYellow text-smBlueDark shadow">
+                    👥 Rosa & Convocazioni
+                </button>
+                <button onclick="switchTab('lavagna')" id="desk-tab-lavagna" class="nav-btn-desk px-4 py-1.5 rounded-lg text-xs font-extrabold transition-all text-blue-100 hover:bg-blue-800">
+                    📋 Lavagna Tattica (7v7)
+                </button>
+                <button onclick="switchTab('calendario')" id="desk-tab-calendario" class="nav-btn-desk px-4 py-1.5 rounded-lg text-xs font-extrabold transition-all text-blue-100 hover:bg-blue-800">
+                    📅 Partite & Risultati
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER INFORMATIVO MODALITÀ GENITORI -->
+    <div id="parent-mode-banner" class="bg-blue-50 border-b border-blue-200 px-4 py-2 text-center">
+        <p class="text-xs font-semibold text-smBlue">
+            👀 <strong>Modalità Genitori (Sola Lettura)</strong> — Stai visualizzando convocazioni, formazione e risultati aggiornati. 
+            <button onclick="openPinModal()" class="underline font-extrabold text-smBlueDark ml-1">Sei il Mister? Sblocca</button>
+        </p>
+    </div>
+
+    <!-- NOTIFICA TOAST FLUTTUANTE -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl border-2 border-smYellow flex items-center gap-2.5 text-sm font-bold transition-all duration-300 opacity-0 pointer-events-none translate-y-[-10px] max-w-[92vw]">
+        <span id="toast-icon" class="text-lg shrink-0">✅</span>
+        <span id="toast-msg" class="truncate">Operazione completata!</span>
+    </div>
+
+    <!-- CONTENITORE PRINCIPALE -->
+    <main class="max-w-3xl mx-auto px-3 sm:px-4 pt-4">
+
+        <!-- =========================================================
+             SEZIONE 1: ROSA & CONVOCAZIONI (CALCIO A 7)
+             ========================================================= -->
+        <section id="section-rosa" class="space-y-4">
+            
+            <!-- Card Dettagli Prossima Partita / Ritrovo -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-smBlue text-white px-4 py-2.5 flex items-center justify-between">
+                    <h2 class="font-bold text-sm uppercase tracking-wider flex items-center gap-2">
+                        <span>⚽</span> Prossima Partita & Ritrovo
+                    </h2>
+                    <span class="mister-only text-[11px] bg-blue-800 px-2.5 py-0.5 rounded-full text-smYellow font-semibold">Modificabile</span>
+                </div>
+                <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Avversario</label>
+                        <input type="text" id="match-opponent" placeholder="Es. Virtus Calcio U10" oninput="saveMatchDetails()"
+                            class="match-detail-input w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue focus:bg-white disabled:opacity-90 disabled:bg-slate-100 disabled:text-slate-800">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Data</label>
+                            <input type="date" id="match-date" onchange="saveMatchDetails()"
+                                class="match-detail-input w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue focus:bg-white disabled:opacity-90 disabled:bg-slate-100 disabled:text-slate-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Ora Ritrovo</label>
+                            <input type="time" id="match-time" onchange="saveMatchDetails()"
+                                class="match-detail-input w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue focus:bg-white disabled:opacity-90 disabled:bg-slate-100 disabled:text-slate-800">
+                        </div>
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Campo / Luogo Ritrovo</label>
+                        <input type="text" id="match-location" placeholder="Campo Sportivo Oratorio Sacra Famiglia, Cinisello Balsamo" oninput="saveMatchDetails()"
+                            class="match-detail-input w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue focus:bg-white disabled:opacity-90 disabled:bg-slate-100 disabled:text-slate-800">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barra Contatore Convocati & Azioni Rapide Mister -->
+            <div class="bg-gradient-to-r from-smYellow to-yellow-300 rounded-2xl p-4 shadow-sm border border-yellow-400 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-smBlueDark/80">Convocati Partita</div>
+                    <div class="flex items-baseline gap-2">
+                        <span id="convocati-count" class="text-3xl font-black text-smBlueDark">0</span>
+                        <span id="total-players-count" class="text-sm font-bold text-smBlueDark/80">/ 13 giocatori in rosa</span>
+                    </div>
+                </div>
+                <div class="mister-only flex items-center gap-2">
+                    <button onclick="toggleAllConvocati(true)" class="px-3 py-2 bg-white/90 hover:bg-white text-smBlueDark font-bold text-xs rounded-xl shadow-sm active:scale-95 transition">
+                        Tutti ✅
+                    </button>
+                    <button onclick="toggleAllConvocati(false)" class="px-3 py-2 bg-smBlueDark/10 hover:bg-smBlueDark/20 text-smBlueDark font-bold text-xs rounded-xl active:scale-95 transition">
+                        Azzera
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pulsante WhatsApp (visibile al Mister) + Anteprima (visibile a tutti) -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                <button onclick="copyWhatsAppMessage()" class="mister-only w-full py-4 px-5 bg-[#25D366] hover:bg-[#20bd5a] active:scale-[0.99] text-white font-black text-base sm:text-lg rounded-2xl shadow-md flex items-center justify-center gap-3 transition">
+                    <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.489l4.614-1.462C7.318 23.285 9.575 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-2.185 0-4.219-.678-5.902-1.832l-3.199 1.014 1.037-3.109C2.681 16.173 2 14.167 2 12 2 6.486 6.486 2 12 2s10 4.486 10 10-4.486 10-10 10z"/></svg>
+                    <span>Copia Messaggio WhatsApp</span>
+                </button>
+
+                <details class="group bg-slate-50 rounded-xl border border-slate-200">
+                    <summary class="px-3.5 py-2.5 text-xs font-bold text-slate-600 cursor-pointer flex items-center justify-between select-none">
+                        <span>📋 Riepilogo Convocazioni formattato</span>
+                        <span class="group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="px-3.5 pb-3 pt-1 border-t border-slate-200">
+                        <pre id="whatsapp-preview" class="text-xs text-slate-700 whitespace-pre-wrap font-sans bg-white p-3 rounded-lg border border-slate-200 leading-relaxed"></pre>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Form Aggiungi Giocatore (Solo Mister) -->
+            <div class="mister-only bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">➕ Aggiungi Giocatore alla Rosa</h3>
+                <form onsubmit="addPlayer(event)" class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="new-player-name" placeholder="Nome giocatore *" required
+                        class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                    <div class="flex gap-2">
+                        <input type="number" id="new-player-number" placeholder="N°" min="1" max="99"
+                            class="w-20 px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-center focus:outline-none focus:ring-2 focus:ring-smBlue">
+                        <select id="new-player-role"
+                            class="flex-1 sm:w-36 px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                            <option value="Portiere">Portiere</option>
+                            <option value="Difensore">Difensore</option>
+                            <option value="Centrocampista">Centrocampista</option>
+                            <option value="Attaccante">Attaccante</option>
+                            <option value="Giocatore" selected>Giocatore</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="px-5 py-2.5 bg-smBlue hover:bg-smBlueDark text-white font-bold text-sm rounded-xl shadow-sm active:scale-95 transition shrink-0">
+                        Aggiungi
+                    </button>
+                </form>
+            </div>
+
+            <!-- Lista Giocatori in Rosa -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                    <h3 class="font-extrabold text-sm text-smBlueDark">Rosa Giocatori San Marco U10</h3>
+                    <span class="mister-only text-xs text-slate-500 font-medium">Tocca per convocare</span>
+                </div>
+                <div id="roster-list" class="divide-y divide-slate-100">
+                    <!-- Popolato via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEZIONE 2: LAVAGNA TATTICA (CAMPO CALCIO A 7)
+             ========================================================= -->
+        <section id="section-lavagna" class="hidden space-y-4">
+            
+            <!-- Controlli Modulo (Modificabili solo dal Mister) -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-black text-base text-smBlueDark">Formazione in Campo (7 vs 7)</h2>
+                        <p class="mister-only text-xs text-slate-500">Tocca una pedina per assegnare il giocatore o trascinala sul campo.</p>
+                        <p class="text-xs text-slate-500" id="pitch-readonly-hint">Schieramento attuale del San Marco Under 10.</p>
+                    </div>
+                    <div class="mister-only flex items-center gap-1.5">
+                        <button onclick="resetTactics()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+                            🔄 Reset
+                        </button>
+                        <button onclick="saveTacticsExplicit()" class="px-3.5 py-2 bg-smBlue hover:bg-smBlueDark text-white font-bold text-xs rounded-xl shadow-sm transition">
+                            💾 Salva
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Selettore Modulo -->
+                <div class="pt-1">
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1.5">Modulo Calcio a 7 (1 + 6)</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="applyFormation('2-3-1')" id="form-btn-2-3-1" class="formation-btn py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 transition text-center bg-smYellow/20 border-smYellow text-smBlueDark">
+                            2 - 3 - 1
+                        </button>
+                        <button onclick="applyFormation('3-2-1')" id="form-btn-3-2-1" class="formation-btn py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 transition text-center bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100">
+                            3 - 2 - 1
+                        </button>
+                        <button onclick="applyFormation('2-2-2')" id="form-btn-2-2-2" class="formation-btn py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 transition text-center bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100">
+                            2 - 2 - 2
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campo da Calcio a 7 Interattivo -->
+            <div class="bg-white p-2 sm:p-3 rounded-3xl shadow-md border border-slate-200">
+                <div id="soccer-pitch" class="pitch-container w-full aspect-[3/4] sm:aspect-[4/4.5] max-h-[620px] rounded-2xl border-4 border-white shadow-inner mx-auto">
+                    
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 300 400" preserveAspectRatio="none">
+                        <rect x="10" y="10" width="280" height="380" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2.5"/>
+                        <line x1="10" y1="200" x2="290" y2="200" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <circle cx="150" cy="200" r="36" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <circle cx="150" cy="200" r="3" fill="rgba(255,255,255,0.85)"/>
+                        
+                        <rect x="75" y="10" width="150" height="52" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <rect x="115" y="10" width="70" height="20" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <circle cx="150" cy="46" r="2.5" fill="rgba(255,255,255,0.85)"/>
+                        <rect x="128" y="3" width="44" height="7" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.9)" stroke-width="2"/>
+
+                        <rect x="75" y="338" width="150" height="52" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <rect x="115" y="370" width="70" height="20" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <circle cx="150" cy="354" r="2.5" fill="rgba(255,255,255,0.85)"/>
+                        <rect x="128" y="390" width="44" height="7" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.9)" stroke-width="2"/>
+
+                        <path d="M 10 20 A 10 10 0 0 0 20 10" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <path d="M 280 10 A 10 10 0 0 0 290 20" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <path d="M 10 380 A 10 10 0 0 1 20 390" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                        <path d="M 280 390 A 10 10 0 0 1 290 380" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2"/>
+                    </svg>
+
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-15">
+                        <span class="text-white font-black text-3xl tracking-widest uppercase">SAN MARCO</span>
+                    </div>
+
+                    <div id="pitch-tokens-layer" class="absolute inset-0"></div>
+                </div>
+            </div>
+
+            <!-- Panchina / Convocati a disposizione -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">🪑 Panchina / Convocati a disposizione</h3>
+                <div id="bench-list" class="flex flex-wrap gap-2"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SEZIONE 3: CALENDARIO PARTITE & RISULTATI
+             ========================================================= -->
+        <section id="section-calendario" class="hidden space-y-4">
+            
+            <!-- Riepilogo Statistiche Squadra -->
+            <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 text-center">
+                    <div id="stat-played" class="text-2xl font-black text-smBlueDark">0</div>
+                    <div class="text-[11px] font-bold text-slate-500 uppercase">Giocate</div>
+                </div>
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 text-center">
+                    <div id="stat-wins" class="text-2xl font-black text-emerald-600">0</div>
+                    <div class="text-[11px] font-bold text-slate-500 uppercase">Vittorie</div>
+                </div>
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 text-center">
+                    <div id="stat-draws" class="text-2xl font-black text-amber-500">0</div>
+                    <div class="text-[11px] font-bold text-slate-500 uppercase">Pareggi</div>
+                </div>
+                <div class="bg-white p-3 rounded-2xl shadow-sm border border-slate-200 text-center">
+                    <div id="stat-goals" class="text-2xl font-black text-smBlue">0</div>
+                    <div class="text-[11px] font-bold text-slate-500 uppercase">Gol Fatti</div>
+                </div>
+            </div>
+
+            <!-- Scheda Aggiungi Nuova Partita (Solo Mister) -->
+            <div class="mister-only bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-smBlue text-white px-4 py-2.5 flex items-center justify-between">
+                    <h2 class="font-bold text-sm uppercase tracking-wider">➕ Aggiungi Nuova Partita</h2>
+                </div>
+                <form onsubmit="addCalendarMatch(event)" class="p-4 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Avversario *</label>
+                            <input type="text" id="cal-opponent" placeholder="Es. Oratorio San Luigi" required
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Data *</label>
+                                <input type="date" id="cal-date" required
+                                    class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Ora</label>
+                                <input type="time" id="cal-time" value="15:00"
+                                    class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Dove</label>
+                            <select id="cal-homeaway" onchange="updateDefaultCalLocation()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                                <option value="Casa">🏠 In Casa</option>
+                                <option value="Trasferta">🚌 Trasferta</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Campo / Indirizzo</label>
+                            <input type="text" id="cal-location" value="Campo Sportivo Oratorio Sacra Famiglia, Cinisello Balsamo" placeholder="Campo Sportivo Oratorio Sacra Famiglia, Cinisello Balsamo"
+                                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-smYellow hover:bg-smYellowDark text-smBlueDark font-black text-sm rounded-xl shadow-sm active:scale-[0.99] transition">
+                        Salva in Calendario
+                    </button>
+                </form>
+            </div>
+
+            <!-- Prossime Partite -->
+            <div class="space-y-2.5">
+                <h3 class="text-sm font-black uppercase tracking-wider text-smBlueDark px-1 flex items-center gap-2">
+                    <span>🗓️</span> Prossime Partite
+                </h3>
+                <div id="upcoming-matches-list" class="space-y-3"></div>
+            </div>
+
+            <!-- Risultati Giocati -->
+            <div class="space-y-2.5 pt-2">
+                <h3 class="text-sm font-black uppercase tracking-wider text-smBlueDark px-1 flex items-center gap-2">
+                    <span>🏆</span> Risultati Giocati
+                </h3>
+                <div id="played-matches-list" class="space-y-3"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BARRA DI NAVIGAZIONE INFERIORE MOBILE -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 shadow-[0_-4px_15px_rgba(0,0,0,0.06)] z-40 px-2 py-1.5">
+        <div class="grid grid-cols-3 gap-1 max-w-md mx-auto">
+            <button onclick="switchTab('rosa')" id="mob-tab-rosa" class="nav-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-smBlue text-white transition">
+                <span class="text-xl leading-none mb-1">👥</span>
+                <span class="text-[11px] font-extrabold tracking-tight">Rosa & Convocati</span>
+            </button>
+            <button onclick="switchTab('lavagna')" id="mob-tab-lavagna" class="nav-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 hover:bg-slate-100 transition">
+                <span class="text-xl leading-none mb-1">📋</span>
+                <span class="text-[11px] font-bold tracking-tight">Formazione 7v7</span>
+            </button>
+            <button onclick="switchTab('calendario')" id="mob-tab-calendario" class="nav-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 hover:bg-slate-100 transition">
+                <span class="text-xl leading-none mb-1">📅</span>
+                <span class="text-[11px] font-bold tracking-tight">Partite</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         MODALE 1: SBLOCCO PIN MISTER
+         ========================================================= -->
+    <div id="pin-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl overflow-hidden border-2 border-smYellow">
+            <div class="bg-smBlue text-white px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🔐</span>
+                    <h3 class="font-black text-base">Accesso Mister</h3>
+                </div>
+                <button onclick="closePinModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+            </div>
+            <form onsubmit="verifyMisterPin(event)" class="p-5 space-y-4">
+                <p class="text-xs text-slate-600 font-medium leading-relaxed">
+                    Inserisci il <strong>PIN Allenatore</strong> per convocare i giocatori, modificare la formazione e aggiornare i risultati.
+                </p>
+                <div>
+                    <input type="password" id="pin-input" inputmode="numeric" maxlength="8" placeholder="••••" required
+                        class="w-full py-3.5 px-4 text-center text-2xl font-black tracking-[0.4em] bg-slate-50 border-2 border-slate-300 rounded-2xl focus:outline-none focus:border-smBlue">
+                    <p id="pin-error-msg" class="text-xs text-red-600 font-bold text-center mt-2 hidden">PIN errato. Riprova!</p>
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-smYellow hover:bg-smYellowDark text-smBlueDark font-black text-sm rounded-2xl shadow">
+                    Sblocca Modalità Mister
+                </button>
+                <p class="text-[11px] text-center text-slate-400">PIN predefinito iniziale: <strong>1234</strong> (modificabile nelle impostazioni)</p>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODALE 2: IMPOSTAZIONI CLOUD FIREBASE, CONDIVISIONE & PIN
+         ========================================================= -->
+    <div id="settings-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="bg-smBlue text-white px-5 py-4 flex items-center justify-between shrink-0">
+                <div>
+                    <h3 class="font-black text-base">☁️ Sincronizzazione Cloud & PIN</h3>
+                    <p class="text-xs text-blue-200">Condividi i dati in tempo reale con i genitori</p>
+                </div>
+                <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-5">
+                
+                <!-- Stato connessione attuale -->
+                <div class="p-3.5 rounded-2xl border bg-slate-50 border-slate-200 flex items-center justify-between gap-3">
+                    <div>
+                        <div class="text-xs font-extrabold uppercase text-slate-500">Stato Database Cloud</div>
+                        <div id="settings-cloud-status" class="text-sm font-black text-slate-800 mt-0.5">Non collegato (solo locale)</div>
+                    </div>
+                    <button onclick="shareAppLink()" id="btn-share-link" class="px-3.5 py-2 bg-smBlue hover:bg-smBlueDark text-white font-bold text-xs rounded-xl shadow-xs shrink-0">
+                        🔗 Copia Link App
+                    </button>
+                </div>
+
+                <!-- Guida rapida Firebase -->
+                <div class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 space-y-2">
+                    <h4 class="text-xs font-black uppercase text-smBlueDark">Come collegare Firebase (Gratuito - 3 minuti)</h4>
+                    <ol class="text-xs text-slate-700 space-y-1.5 list-decimal pl-4 font-medium leading-relaxed">
+                        <li>Vai su <a href="https://console.firebase.google.com" target="_blank" rel="noopener" class="underline font-bold text-smBlue">console.firebase.google.com</a> e crea un progetto (es. <em>san-marco-u10</em>).</li>
+                        <li>Nel menu a sinistra apri <strong>Compila &gt; Realtime Database</strong>, clicca <em>Crea database</em> e avvialo in <strong>Modalità di test</strong>.</li>
+                        <li>Copia l'URL del database che compare in alto (es. <code class="bg-white px-1 rounded border">https://san-marco-u10-default-rtdb.europe-west1.firebasedatabase.app</code>) e incollalo qui sotto.</li>
+                        <li>Usa poi il pulsante <strong>Copia Link App</strong> qui sopra per inviare ai genitori il link già configurato!</li>
+                    </ol>
+                </div>
+
+                <!-- Form URL Firebase -->
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 uppercase mb-1">URL Firebase Realtime Database</label>
+                        <input type="url" id="firebase-db-url" placeholder="https://tuo-progetto-default-rtdb.europe-west1.firebasedatabase.app"
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button onclick="connectFirebaseFromUI()" class="flex-1 py-3 bg-smYellow hover:bg-smYellowDark text-smBlueDark font-black text-xs rounded-xl shadow-xs">
+                            ⚡ Collega e Sincronizza
+                        </button>
+                        <button onclick="disconnectFirebase()" class="px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl">
+                            Scollega
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cambio PIN Allenatore (visibile solo se Mister sbloccato) -->
+                <div class="mister-only pt-3 border-t border-slate-200 space-y-2.5">
+                    <h4 class="text-xs font-black uppercase text-slate-600">🔐 Modifica PIN Allenatore</h4>
+                    <div class="flex gap-2">
+                        <input type="text" id="new-mister-pin" inputmode="numeric" maxlength="8" placeholder="Nuovo PIN (es. 2016)"
+                            class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold focus:outline-none focus:ring-2 focus:ring-smBlue">
+                        <button onclick="updateMisterPin()" class="px-4 py-2.5 bg-smBlue text-white font-bold text-xs rounded-xl">
+                            Salva PIN
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE ASSEGNAZIONE GIOCATORE SU PEDINA (LAVAGNA TATTICA) -->
+    <div id="player-select-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
+            <div class="bg-smBlue text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <h3 class="font-black text-base" id="modal-slot-title">Seleziona Giocatore</h3>
+                    <p class="text-xs text-blue-200">Scegli chi schierare in questa posizione</p>
+                </div>
+                <button onclick="closePlayerModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+            </div>
+            <div class="p-4 max-h-[65vh] overflow-y-auto space-y-2" id="modal-players-list"></div>
+            <div class="p-3 bg-slate-50 border-t border-slate-200 flex justify-between gap-2">
+                <button onclick="clearSlotPlayer()" class="px-4 py-2.5 bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs rounded-xl">
+                    Libera posizione
+                </button>
+                <button onclick="closePlayerModal()" class="px-5 py-2.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-xs rounded-xl">
+                    Chiudi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODALE MODIFICA RISULTATO & NOTE PARTITA -->
+    <div id="result-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden">
+            <div class="bg-smBlue text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="font-black text-base">⚽ Risultato & Note Partita</h3>
+                <button onclick="closeResultModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white font-bold">✕</button>
+            </div>
+            <form onsubmit="saveMatchResult(event)" class="p-5 space-y-4">
+                <input type="hidden" id="edit-match-id">
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+                    <div class="grid grid-cols-3 items-center gap-2 text-center">
+                        <div>
+                            <span class="block text-xs font-black text-smBlueDark uppercase mb-1">San Marco</span>
+                            <input type="number" id="edit-goals-for" min="0" max="50" required
+                                class="w-full py-3 text-center text-2xl font-black bg-white border-2 border-smBlue rounded-xl focus:outline-none">
+                        </div>
+                        <div class="text-xl font-black text-slate-400 pt-4">-</div>
+                        <div>
+                            <span id="edit-opponent-label" class="block text-xs font-black text-slate-600 uppercase mb-1 truncate">Avversario</span>
+                            <input type="number" id="edit-goals-against" min="0" max="50" required
+                                class="w-full py-3 text-center text-2xl font-black bg-white border-2 border-slate-300 rounded-xl focus:outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-500 uppercase mb-1">Marcatori / Note Allenatore</label>
+                    <textarea id="edit-match-notes" rows="3" placeholder="Es. Doppietta di Pablo, gol di Enea. Ottima difesa!"
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-smBlue"></textarea>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <button type="button" onclick="resetMatchToUpcoming()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl">
+                        Segna non giocata
+                    </button>
+                    <button type="submit" class="px-6 py-3 bg-smYellow hover:bg-smYellowDark text-smBlueDark font-black text-sm rounded-xl shadow">
+                        Salva Risultato
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================================================
+           COSTANTI & STATO APPLICAZIONE
+           ========================================================================== */
+        const STORAGE_KEY = 'san_marco_u10_data_v2';
+        const FB_URL_KEY = 'san_marco_u10_fb_url';
+        const MISTER_SESSION_KEY = 'san_marco_u10_mister_unlocked';
+        const DEFAULT_HOME_PITCH = 'Campo Sportivo Oratorio Sacra Famiglia, Cinisello Balsamo';
+
+        let isMisterUnlocked = false;
+        let firebaseDbRef = null;
+        let isApplyingRemoteUpdate = false;
+
+        // Rosa ufficiale precaricata del San Marco Under 10 (13 giocatori)
+        const DEFAULT_PLAYERS = [
+            { id: 'p1', name: 'Alessandro', number: '', role: 'Portiere', calledUp: true },
+            { id: 'p2', name: 'Andrea', number: '', role: 'Giocatore', calledUp: true },
+            { id: 'p3', name: 'Sasha', number: '', role: 'Giocatore', calledUp: true },
+            { id: 'p4', name: 'Enea', number: '', role: 'Giocatore', calledUp: true },
+            { id: 'p5', name: 'Pablo', number: '', role: 'Giocatore', calledUp: true },
+            { id: 'p6', name: 'Mattia', number: '', role: 'Giocatore', calledUp: true },
+            { id: 'p7', name: 'Youssef', number: '', role: 'Giocatore', calledUp: true },
+            { id: 'p8', name: 'Adam', number: '', role: 'Giocatore', calledUp: true },
+            { id: 'p9', name: 'Daniel', number: '', role: 'Giocatore', calledUp: true },
+            { id: 'p10', name: 'Simone', number: '', role: 'Giocatore', calledUp: true },
+            { id: 'p11', name: 'Marcellino', number: '', role: 'Giocatore', calledUp: true },
+            { id: 'p12', name: 'Federico', number: '', role: 'Giocatore', calledUp: true },
+            { id: 'p13', name: 'Lorenzo', number: '', role: 'Giocatore', calledUp: true }
+        ];
+
+        const FORMATIONS = {
+            '2-3-1': [
+                { roleLabel: 'POR', x: 50, y: 88 },
+                { roleLabel: 'DIF SX', x: 30, y: 70 },
+                { roleLabel: 'DIF DX', x: 70, y: 70 },
+                { roleLabel: 'EST SX', x: 20, y: 47 },
+                { roleLabel: 'CEN', x: 50, y: 50 },
+                { roleLabel: 'EST DX', x: 80, y: 47 },
+                { roleLabel: 'ATT', x: 50, y: 24 }
+            ],
+            '3-2-1': [
+                { roleLabel: 'POR', x: 50, y: 88 },
+                { roleLabel: 'DIF SX', x: 22, y: 70 },
+                { roleLabel: 'DIF CEN', x: 50, y: 73 },
+                { roleLabel: 'DIF DX', x: 78, y: 70 },
+                { roleLabel: 'CEN SX', x: 34, y: 47 },
+                { roleLabel: 'CEN DX', x: 66, y: 47 },
+                { roleLabel: 'ATT', x: 50, y: 24 }
+            ],
+            '2-2-2': [
+                { roleLabel: 'POR', x: 50, y: 88 },
+                { roleLabel: 'DIF SX', x: 30, y: 71 },
+                { roleLabel: 'DIF DX', x: 70, y: 71 },
+                { roleLabel: 'CEN SX', x: 30, y: 48 },
+                { roleLabel: 'CEN DX', x: 70, y: 48 },
+                { roleLabel: 'ATT SX', x: 33, y: 25 },
+                { roleLabel: 'ATT DX', x: 67, y: 25 }
+            ]
+        };
+
+        function getNextSaturdayISO() {
+            const d = new Date();
+            const day = d.getDay();
+            const diff = (6 - day + 7) % 7 || 7;
+            d.setDate(d.getDate() + diff);
+            return d.toISOString().split('T')[0];
+        }
+
+        let appState = {
+            misterPin: '1234',
+            players: [],
+            nextMatch: {
+                opponent: 'Da definire',
+                date: getNextSaturdayISO(),
+                time: '14:30',
+                location: DEFAULT_HOME_PITCH
+            },
+            tactics: {
+                formation: '2-3-1',
+                slots: [
+                    { id: 0, roleLabel: 'POR', x: 50, y: 88, playerId: 'p1' },
+                    { id: 1, roleLabel: 'DIF SX', x: 30, y: 70, playerId: 'p2' },
+                    { id: 2, roleLabel: 'DIF DX', x: 70, y: 70, playerId: 'p3' },
+                    { id: 3, roleLabel: 'EST SX', x: 20, y: 47, playerId: 'p4' },
+                    { id: 4, roleLabel: 'CEN', x: 50, y: 50, playerId: 'p6' },
+                    { id: 5, roleLabel: 'EST DX', x: 80, y: 47, playerId: 'p7' },
+                    { id: 6, roleLabel: 'ATT', x: 50, y: 24, playerId: 'p5' }
+                ]
+            },
+            calendar: [
+                {
+                    id: 'm1',
+                    opponent: 'Prossimo Avversario U10',
+                    date: getNextSaturdayISO(),
+                    time: '15:00',
+                    homeAway: 'Casa',
+                    location: DEFAULT_HOME_PITCH,
+                    played: false,
+                    goalsFor: null,
+                    goalsAgainst: null,
+                    notes: ''
+                }
+            ]
+        };
+
+        /* ==========================================================================
+           GESTIONE PERMESSI MISTER / GENITORI
+           ========================================================================== */
+        function applyMisterModeUI() {
+            document.body.classList.toggle('mister-mode', isMisterUnlocked);
+
+            const toggleBtn = document.getElementById('mister-toggle-btn');
+            const lockIcon = document.getElementById('mister-lock-icon');
+            const deskText = document.getElementById('mister-btn-text');
+            const mobText = document.getElementById('mister-btn-text-mob');
+            const parentBanner = document.getElementById('parent-mode-banner');
+            const pitchHint = document.getElementById('pitch-readonly-hint');
+
+            if (isMisterUnlocked) {
+                toggleBtn.className = 'px-3 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 transition shadow bg-smYellow text-smBlueDark border border-white';
+                lockIcon.textContent = '🔓';
+                deskText.textContent = 'Modalità Mister';
+                mobText.textContent = 'Attivo';
+                parentBanner.classList.add('hidden');
+                if (pitchHint) pitchHint.classList.add('hidden');
+            } else {
+                toggleBtn.className = 'px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition shadow-xs bg-white/15 hover:bg-white/25 text-white border border-white/25';
+                lockIcon.textContent = '🔒';
+                deskText.textContent = 'Sblocca Mister';
+                mobText.textContent = 'Mister';
+                parentBanner.classList.remove('hidden');
+                if (pitchHint) pitchHint.classList.remove('hidden');
+            }
+
+            // Abilita/Disabilita input dettagli partita
+            document.querySelectorAll('.match-detail-input').forEach(inp => {
+                inp.disabled = !isMisterUnlocked;
+            });
+
+            // Abilita/Disabilita bottoni modulo nella lavagna
+            document.querySelectorAll('.formation-btn').forEach(btn => {
+                btn.disabled = !isMisterUnlocked;
+                if (!isMisterUnlocked) btn.classList.add('cursor-default');
+                else btn.classList.remove('cursor-default');
+            });
+
+            renderAllViews();
+        }
+
+        function handleMisterToggle() {
+            if (isMisterUnlocked) {
+                isMisterUnlocked = false;
+                sessionStorage.removeItem(MISTER_SESSION_KEY);
+                applyMisterModeUI();
+                showToast('Modalità Genitori (sola lettura) attivata', '🔒');
+            } else {
+                openPinModal();
+            }
+        }
+
+        function openPinModal() {
+            document.getElementById('pin-input').value = '';
+            document.getElementById('pin-error-msg').classList.add('hidden');
+            document.getElementById('pin-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('pin-input').focus(), 100);
+        }
+
+        function closePinModal() {
+            document.getElementById('pin-modal').classList.add('hidden');
+        }
+
+        function verifyMisterPin(e) {
+            e.preventDefault();
+            const entered = document.getElementById('pin-input').value.trim();
+            const currentPin = String(appState.misterPin || '1234');
+
+            if (entered === currentPin) {
+                isMisterUnlocked = true;
+                sessionStorage.setItem(MISTER_SESSION_KEY, '1');
+                closePinModal();
+                applyMisterModeUI();
+                showToast('Modalità Mister sbloccata!', '🔓');
+            } else {
+                document.getElementById('pin-error-msg').classList.remove('hidden');
+                document.getElementById('pin-input').value = '';
+                document.getElementById('pin-input').focus();
+            }
+        }
+
+        function updateMisterPin() {
+            if (!isMisterUnlocked) return;
+            const newPin = document.getElementById('new-mister-pin').value.trim();
+            if (newPin.length < 4) {
+                showToast('Il PIN deve avere almeno 4 cifre', '⚠️');
+                return;
+            }
+            appState.misterPin = newPin;
+            saveState();
+            document.getElementById('new-mister-pin').value = '';
+            showToast('Nuovo PIN Mister salvato!', '🔐');
+        }
+
+        /* ==========================================================================
+           STORAGE LOCALE + SINCRONIZZAZIONE FIREBASE IN TEMPO REALE
+           ========================================================================== */
+        function loadLocalState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = normalizeState(parsed);
+                } else {
+                    appState.players = JSON.parse(JSON.stringify(DEFAULT_PLAYERS));
+                    saveLocalOnly();
+                }
+            } catch (err) {
+                console.error('Errore lettura localStorage:', err);
+                appState.players = JSON.parse(JSON.stringify(DEFAULT_PLAYERS));
+            }
+        }
+
+        function normalizeState(raw) {
+            return {
+                misterPin: raw.misterPin || '1234',
+                players: Array.isArray(raw.players) ? raw.players : JSON.parse(JSON.stringify(DEFAULT_PLAYERS)),
+                nextMatch: raw.nextMatch || {
+                    opponent: '',
+                    date: getNextSaturdayISO(),
+                    time: '14:30',
+                    location: DEFAULT_HOME_PITCH
+                },
+                tactics: raw.tactics && Array.isArray(raw.tactics.slots) ? raw.tactics : appState.tactics,
+                calendar: Array.isArray(raw.calendar) ? raw.calendar : []
+            };
+        }
+
+        function saveLocalOnly() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (err) {
+                console.error('Errore salvataggio localStorage:', err);
+            }
+        }
+
+        function saveState() {
+            saveLocalOnly();
+            if (firebaseDbRef && !isApplyingRemoteUpdate) {
+                firebaseDbRef.set(appState).catch(err => {
+                    console.error('Errore sincronizzazione Firebase:', err);
+                    setSyncStatus('error', 'Errore invio Cloud');
+                });
+            }
+        }
+
+        function setSyncStatus(status, text) {
+            const dot = document.getElementById('sync-dot');
+            const label = document.getElementById('sync-label');
+            const settingsStatus = document.getElementById('settings-cloud-status');
+
+            label.textContent = text;
+            if (settingsStatus) settingsStatus.textContent = text;
+
+            if (status === 'connected') {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0';
+            } else if (status === 'connecting') {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-smYellow animate-ping shrink-0';
+            } else if (status === 'error') {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500 shrink-0';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-slate-400 shrink-0';
+            }
+        }
+
+        function initFirebaseConnection(dbUrl, pushLocalIfEmpty = false) {
+            if (!dbUrl) {
+                setSyncStatus('local', 'Memoria Locale');
+                return;
+            }
+
+            try {
+                const cleanUrl = dbUrl.trim().replace(/\/+$/, '');
+                setSyncStatus('connecting', 'Connessione Cloud...');
+
+                let fbApp;
+                if (firebase.apps.length > 0) {
+                    fbApp = firebase.app();
+                    if (fbApp.options.databaseURL !== cleanUrl) {
+                        fbApp.delete().then(() => {
+                            startFirebaseListener(cleanUrl, pushLocalIfEmpty);
+                        });
+                        return;
+                    }
+                } else {
+                    fbApp = firebase.initializeApp({ databaseURL: cleanUrl });
+                }
+
+                startFirebaseListener(cleanUrl, pushLocalIfEmpty);
+            } catch (err) {
+                console.error('Configurazione Firebase non valida:', err);
+                setSyncStatus('error', 'URL Firebase non valido');
+                showToast('Controlla l’URL di Firebase', '⚠️');
+            }
+        }
+
+        function startFirebaseListener(cleanUrl, pushLocalIfEmpty) {
+            try {
+                const appInstance = firebase.apps.length ? firebase.app() : firebase.initializeApp({ databaseURL: cleanUrl });
+                const db = firebase.database(appInstance);
+                firebaseDbRef = db.ref('san_marco_u10_team');
+
+                db.ref('.info/connected').on('value', (snap) => {
+                    if (snap.val() === true) {
+                        setSyncStatus('connected', 'Cloud Sincronizzato');
+                    }
+                });
+
+                firebaseDbRef.on('value', (snapshot) => {
+                    const remoteData = snapshot.val();
+                    if (remoteData) {
+                        isApplyingRemoteUpdate = true;
+                        appState = normalizeState(remoteData);
+                        saveLocalOnly();
+                        initMatchDetailsInputs();
+                        renderAllViews();
+                        isApplyingRemoteUpdate = false;
+                        setSyncStatus('connected', 'Cloud Sincronizzato');
+                    } else if (pushLocalIfEmpty) {
+                        firebaseDbRef.set(appState);
+                        setSyncStatus('connected', 'Cloud Inizializzato');
+                    }
+                }, (error) => {
+                    console.error('Errore lettura Firebase:', error);
+                    setSyncStatus('error', 'Permessi DB negati');
+                });
+
+                localStorage.setItem(FB_URL_KEY, cleanUrl);
+                document.getElementById('firebase-db-url').value = cleanUrl;
+            } catch (e) {
+                console.error(e);
+                setSyncStatus('error', 'Errore connessione');
+            }
+        }
+
+        /* ==========================================================================
+           MODALE IMPOSTAZIONI CLOUD & CONDIVISIONE LINK
+           ========================================================================== */
+        function openSettingsModal() {
+            const savedUrl = localStorage.getItem(FB_URL_KEY) || '';
+            document.getElementById('firebase-db-url').value = savedUrl;
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        function connectFirebaseFromUI() {
+            const url = document.getElementById('firebase-db-url').value.trim();
+            if (!url || !url.startsWith('https://')) {
+                showToast('Inserisci un URL Firebase valido (https://...)', '⚠️');
+                return;
+            }
+            initFirebaseConnection(url, true);
+            showToast('Collegamento a Firebase avviato!', '☁️');
+        }
+
+        function disconnectFirebase() {
+            if (firebaseDbRef) {
+                firebaseDbRef.off();
+                firebaseDbRef = null;
+            }
+            localStorage.removeItem(FB_URL_KEY);
+            document.getElementById('firebase-db-url').value = '';
+            setSyncStatus('local', 'Memoria Locale');
+            showToast('Scollegato dal Cloud', '🔌');
+        }
+
+        function shareAppLink() {
+            const fbUrl = localStorage.getItem(FB_URL_KEY);
+            const baseUrl = window.location.origin + window.location.pathname;
+            const shareUrl = fbUrl ? `${baseUrl}?db=${encodeURIComponent(fbUrl)}` : baseUrl;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = shareUrl;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast(fbUrl ? 'Link sincronizzato copiato! Invialo ai genitori' : 'Link pagina copiato!', '🔗');
+            } catch (err) {
+                showToast('Impossibile copiare il link', '⚠️');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        /* ==========================================================================
+           NOTIFICHE & NAVIGAZIONE TAB
+           ========================================================================== */
+        let toastTimeout;
+        function showToast(msg, icon = '✅') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('opacity-0', 'translate-y-[-10px]');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-10px]');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2800);
+        }
+
+        let currentTab = 'rosa';
+        function switchTab(tabName) {
+            currentTab = tabName;
+            const tabs = ['rosa', 'lavagna', 'calendario'];
+            tabs.forEach(t => {
+                document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tabName);
+                
+                const deskBtn = document.getElementById(`desk-tab-${t}`);
+                if (deskBtn) {
+                    deskBtn.className = (t === tabName)
+                        ? 'nav-btn-desk px-4 py-1.5 rounded-lg text-xs font-extrabold transition-all bg-smYellow text-smBlueDark shadow'
+                        : 'nav-btn-desk px-4 py-1.5 rounded-lg text-xs font-extrabold transition-all text-blue-100 hover:bg-blue-800';
+                }
+
+                const mobBtn = document.getElementById(`mob-tab-${t}`);
+                if (mobBtn) {
+                    mobBtn.className = (t === tabName)
+                        ? 'nav-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl bg-smBlue text-white shadow-sm transition'
+                        : 'nav-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl text-slate-500 hover:bg-slate-100 transition';
+                }
+            });
+
+            renderAllViews();
+        }
+
+        function renderAllViews() {
+            renderRoster();
+            renderTactics();
+            renderCalendar();
+        }
+
+        /* ==========================================================================
+           SEZIONE 1: ROSA & CONVOCAZIONI
+           ========================================================================== */
+        function initMatchDetailsInputs() {
+            document.getElementById('match-opponent').value = appState.nextMatch.opponent || '';
+            document.getElementById('match-date').value = appState.nextMatch.date || '';
+            document.getElementById('match-time').value = appState.nextMatch.time || '';
+            document.getElementById('match-location').value = appState.nextMatch.location || '';
+        }
+
+        function saveMatchDetails() {
+            if (!isMisterUnlocked) return;
+            appState.nextMatch = {
+                opponent: document.getElementById('match-opponent').value,
+                date: document.getElementById('match-date').value,
+                time: document.getElementById('match-time').value,
+                location: document.getElementById('match-location').value
+            };
+            saveState();
+            updateWhatsAppPreview();
+        }
+
+        function renderRoster() {
+            const listEl = document.getElementById('roster-list');
+            listEl.innerHTML = '';
+
+            const calledUpCount = appState.players.filter(p => p.calledUp).length;
+            document.getElementById('convocati-count').textContent = calledUpCount;
+            document.getElementById('total-players-count').textContent = `/ ${appState.players.length} giocatori in rosa`;
+
+            if (appState.players.length === 0) {
+                listEl.innerHTML = `<div class="p-6 text-center text-sm text-slate-400 font-medium">Nessun giocatore in rosa.</div>`;
+            } else {
+                appState.players.forEach((player, index) => {
+                    const row = document.createElement('div');
+                    row.className = `p-3.5 flex items-center justify-between gap-3 transition ${player.calledUp ? 'bg-blue-50/40' : 'bg-white'}`;
+                    
+                    const numBadge = player.number 
+                        ? `<span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center shrink-0 shadow-xs">#${escapeHTML(player.number)}</span>`
+                        : `<span class="w-8 h-8 rounded-xl bg-smBlue/10 text-smBlue font-black text-xs flex items-center justify-center shrink-0">${index + 1}</span>`;
+
+                    const clickAttr = isMisterUnlocked ? `onclick="toggleConvocato('${player.id}')"` : '';
+                    const cursorClass = isMisterUnlocked ? 'cursor-pointer' : '';
+
+                    row.innerHTML = `
+                        <div class="flex items-center gap-3 flex-1 min-w-0 ${cursorClass}" ${clickAttr}>
+                            ${numBadge}
+                            <div class="min-w-0">
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800 truncate">${escapeHTML(player.name)}</div>
+                                <div class="text-xs font-semibold text-slate-400">${escapeHTML(player.role || 'Giocatore')}</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button ${clickAttr} ${!isMisterUnlocked ? 'disabled' : ''}
+                                class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 border ${
+                                    player.calledUp 
+                                    ? 'bg-emerald-500 text-white border-emerald-600 shadow-xs' 
+                                    : 'bg-slate-100 text-slate-500 border-slate-200'
+                                } ${isMisterUnlocked ? 'hover:opacity-95 active:scale-95' : 'cursor-default'}">
+                                <span>${player.calledUp ? '✓ Convocato' : 'Non convocato'}</span>
+                            </button>
+
+                            <button onclick="removePlayer('${player.id}')" title="Rimuovi dalla rosa"
+                                class="mister-only p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                            </button>
+                        </div>
+                    `;
+                    listEl.appendChild(row);
+                });
+            }
+
+            updateWhatsAppPreview();
+        }
+
+        function toggleConvocato(playerId) {
+            if (!isMisterUnlocked) return;
+            const p = appState.players.find(item => item.id === playerId);
+            if (p) {
+                p.calledUp = !p.calledUp;
+                saveState();
+                renderRoster();
+            }
+        }
+
+        function toggleAllConvocati(state) {
+            if (!isMisterUnlocked) return;
+            appState.players.forEach(p => p.calledUp = state);
+            saveState();
+            renderRoster();
+            showToast(state ? 'Tutti i giocatori convocati!' : 'Convocazioni azzerate', state ? '✅' : '🔄');
+        }
+
+        function addPlayer(e) {
+            e.preventDefault();
+            if (!isMisterUnlocked) return;
+            const nameInput = document.getElementById('new-player-name');
+            const numInput = document.getElementById('new-player-number');
+            const roleInput = document.getElementById('new-player-role');
+
+            const name = nameInput.value.trim();
+            if (!name) return;
+
+            appState.players.push({
+                id: 'p_' + Date.now(),
+                name: name,
+                number: numInput.value.trim(),
+                role: roleInput.value,
+                calledUp: true
+            });
+
+            saveState();
+            renderRoster();
+
+            nameInput.value = '';
+            numInput.value = '';
+            showToast(`${name} aggiunto alla rosa!`, '🟡');
+        }
+
+        function removePlayer(playerId) {
+            if (!isMisterUnlocked) return;
+            const p = appState.players.find(item => item.id === playerId);
+            if (!p) return;
+            appState.players = appState.players.filter(item => item.id !== playerId);
+            appState.tactics.slots.forEach(slot => {
+                if (slot.playerId === playerId) slot.playerId = null;
+            });
+            saveState();
+            renderRoster();
+            showToast(`${p.name} rimosso dalla rosa`, '🗑️');
+        }
+
+        function formatDateIT(isoDate) {
+            if (!isoDate) return 'Da definire';
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            const dateObj = new Date(parts[0], parts[1] - 1, parts[2]);
+            const giorni = ['Domenica', 'Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'];
+            return `${giorni[dateObj.getDay()]} ${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function buildWhatsAppText() {
+            const m = appState.nextMatch;
+            const convocati = appState.players.filter(p => p.calledUp);
+            
+            let text = `🟡🔵 *SAN MARCO UNDER 10* 🔵🟡
+`;
+            text += `⚽ *CONVOCAZIONI PARTITA*
+
+`;
+            text += `🆚 *Avversario:* ${m.opponent || 'Da definire'}
+`;
+            text += `📅 *Data:* ${formatDateIT(m.date)}
+`;
+            text += `⏰ *Ritrovo:* ore ${m.time || '--:--'}
+`;
+            text += `📍 *Campo:* ${m.location || 'Da definire'}
+
+`;
+            text += `📋 *ELENCO CONVOCATI (${convocati.length}):*
+`;
+
+            if (convocati.length === 0) {
+                text += `_Nessun giocatore selezionato_
+`;
+            } else {
+                convocati.forEach((p, idx) => {
+                    const numStr = p.number ? ` (#${p.number})` : '';
+                    text += `${idx + 1}. ${p.name}${numStr}
+`;
+                });
+            }
+
+            text += `
+🎒 *Ricordarsi:* borsa, parastinchi, borraccia e divisa gialloblù!
+`;
+            text += `Forza San Marco! 🦁💛💙`;
+            return text;
+        }
+
+        function updateWhatsAppPreview() {
+            document.getElementById('whatsapp-preview').textContent = buildWhatsAppText();
+        }
+
+        function copyWhatsAppMessage() {
+            const text = buildWhatsAppText();
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Messaggio WhatsApp copiato negli appunti!', '📋');
+            } catch (err) {
+                showToast('Impossibile copiare automaticamente', '⚠️');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        /* ==========================================================================
+           SEZIONE 2: LAVAGNA TATTICA (CALCIO A 7)
+           ========================================================================== */
+        let activeSlotIndex = null;
+        let isDraggingToken = false;
+        let dragMoved = false;
+
+        function applyFormation(formationName) {
+            if (!isMisterUnlocked) return;
+            const template = FORMATIONS[formationName];
+            if (!template) return;
+
+            appState.tactics.formation = formationName;
+            appState.tactics.slots = template.map((pos, idx) => {
+                const existingSlot = appState.tactics.slots[idx];
+                return {
+                    id: idx,
+                    roleLabel: pos.roleLabel,
+                    x: pos.x,
+                    y: pos.y,
+                    playerId: existingSlot ? existingSlot.playerId : null
+                };
+            });
+
+            saveState();
+            renderTactics();
+            showToast(`Modulo ${formationName} applicato`, '📋');
+        }
+
+        function resetTactics() {
+            if (!isMisterUnlocked) return;
+            const template = FORMATIONS[appState.tactics.formation] || FORMATIONS['2-3-1'];
+            appState.tactics.slots = template.map((pos, idx) => ({
+                id: idx,
+                roleLabel: pos.roleLabel,
+                x: pos.x,
+                y: pos.y,
+                playerId: null
+            }));
+            saveState();
+            renderTactics();
+            showToast('Lavagna resettata', '🔄');
+        }
+
+        function saveTacticsExplicit() {
+            if (!isMisterUnlocked) return;
+            saveState();
+            showToast('Formazione salvata con successo!', '💾');
+        }
+
+        function renderTactics() {
+            ['2-3-1', '3-2-1', '2-2-2'].forEach(f => {
+                const btn = document.getElementById(`form-btn-${f}`);
+                if (btn) {
+                    if (appState.tactics.formation === f) {
+                        btn.className = 'formation-btn py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 transition text-center bg-smYellow/25 border-smYellow text-smBlueDark shadow-xs';
+                    } else {
+                        btn.className = 'formation-btn py-2.5 px-3 rounded-xl font-extrabold text-sm border-2 transition text-center bg-slate-50 border-slate-200 text-slate-600';
+                    }
+                }
+            });
+
+            const layer = document.getElementById('pitch-tokens-layer');
+            layer.innerHTML = '';
+
+            const assignedPlayerIds = new Set();
+
+            appState.tactics.slots.forEach((slot, idx) => {
+                const player = appState.players.find(p => p.id === slot.playerId);
+                if (player) assignedPlayerIds.add(player.id);
+
+                const token = document.createElement('div');
+                token.className = 'player-token flex flex-col items-center select-none';
+                token.style.left = `${slot.x}%`;
+                token.style.top = `${slot.y}%`;
+                token.dataset.slotIndex = idx;
+
+                const isGK = idx === 0;
+                const badgeBg = player 
+                    ? (isGK ? 'bg-slate-900 text-smYellow border-smYellow' : 'bg-smYellow text-smBlueDark border-smBlueDark')
+                    : 'bg-white/90 text-slate-500 border-dashed border-slate-400';
+
+                const displayNumber = player ? (player.number || '⚽') : (isMisterUnlocked ? '+' : '•');
+                const displayName = player ? player.name : slot.roleLabel;
+
+                token.innerHTML = `
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full ${badgeBg} border-[3px] shadow-lg flex items-center justify-center font-black text-sm sm:text-base transition-transform">
+                        ${escapeHTML(displayNumber)}
+                    </div>
+                    <span class="mt-1 px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-extrabold tracking-tight shadow-md max-w-[88px] truncate ${
+                        player ? 'bg-smBlueDark text-white border border-smYellow/60' : 'bg-black/60 text-white'
+                    }">
+                        ${escapeHTML(displayName)}
+                    </span>
+                `;
+
+                if (isMisterUnlocked) {
+                    setupTokenInteraction(token, idx);
+                }
+                layer.appendChild(token);
+            });
+
+            const benchEl = document.getElementById('bench-list');
+            benchEl.innerHTML = '';
+            const benchPlayers = appState.players.filter(p => p.calledUp && !assignedPlayerIds.has(p.id));
+
+            if (benchPlayers.length === 0) {
+                benchEl.innerHTML = `<span class="text-xs text-slate-400 font-medium">Tutti i convocati sono già schierati in campo!</span>`;
+            } else {
+                benchPlayers.forEach(p => {
+                    const chip = document.createElement('span');
+                    chip.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold text-slate-700';
+                    chip.innerHTML = `<span class="text-smBlue font-black">${p.number ? '#' + escapeHTML(p.number) : '⚽'}</span> ${escapeHTML(p.name)}`;
+                    benchEl.appendChild(chip);
+                });
+            }
+        }
+
+        function setupTokenInteraction(tokenEl, slotIdx) {
+            const pitch = document.getElementById('soccer-pitch');
+            let startX = 0, startY = 0;
+
+            const onPointerDown = (e) => {
+                if (!isMisterUnlocked) return;
+                e.preventDefault();
+                isDraggingToken = true;
+                dragMoved = false;
+                tokenEl.classList.add('dragging');
+
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                startX = clientX;
+                startY = clientY;
+
+                const onPointerMove = (moveEvent) => {
+                    if (!isDraggingToken) return;
+                    const curX = moveEvent.touches ? moveEvent.touches[0].clientX : moveEvent.clientX;
+                    const curY = moveEvent.touches ? moveEvent.touches[0].clientY : moveEvent.clientY;
+
+                    if (Math.abs(curX - startX) > 6 || Math.abs(curY - startY) > 6) {
+                        dragMoved = true;
+                    }
+
+                    if (dragMoved) {
+                        const rect = pitch.getBoundingClientRect();
+                        let percX = ((curX - rect.left) / rect.width) * 100;
+                        let percY = ((curY - rect.top) / rect.height) * 100;
+
+                        percX = Math.max(8, Math.min(92, percX));
+                        percY = Math.max(7, Math.min(93, percY));
+
+                        tokenEl.style.left = `${percX}%`;
+                        tokenEl.style.top = `${percY}%`;
+
+                        appState.tactics.slots[slotIdx].x = Math.round(percX * 10) / 10;
+                        appState.tactics.slots[slotIdx].y = Math.round(percY * 10) / 10;
+                    }
+                };
+
+                const onPointerUp = () => {
+                    if (!isDraggingToken) return;
+                    isDraggingToken = false;
+                    tokenEl.classList.remove('dragging');
+
+                    window.removeEventListener('mousemove', onPointerMove);
+                    window.removeEventListener('mouseup', onPointerUp);
+                    window.removeEventListener('touchmove', onPointerMove);
+                    window.removeEventListener('touchend', onPointerUp);
+
+                    if (dragMoved) {
+                        saveState();
+                    } else {
+                        openPlayerModal(slotIdx);
+                    }
+                };
+
+                window.addEventListener('mousemove', onPointerMove);
+                window.addEventListener('mouseup', onPointerUp);
+                window.addEventListener('touchmove', onPointerMove, { passive: false });
+                window.addEventListener('touchend', onPointerUp);
+            };
+
+            tokenEl.addEventListener('mousedown', onPointerDown);
+            tokenEl.addEventListener('touchstart', onPointerDown, { passive: false });
+        }
+
+        function openPlayerModal(slotIdx) {
+            if (!isMisterUnlocked) return;
+            activeSlotIndex = slotIdx;
+            const slot = appState.tactics.slots[slotIdx];
+            document.getElementById('modal-slot-title').textContent = `Posizione: ${slot.roleLabel}`;
+
+            const listEl = document.getElementById('modal-players-list');
+            listEl.innerHTML = '';
+
+            const sortedPlayers = [...appState.players].sort((a, b) => (b.calledUp === a.calledUp) ? 0 : b.calledUp ? 1 : -1);
+
+            sortedPlayers.forEach(p => {
+                const isAlreadyOnPitch = appState.tactics.slots.some((s, i) => i !== slotIdx && s.playerId === p.id);
+                const isSelectedHere = slot.playerId === p.id;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => assignPlayerToSlot(p.id);
+                btn.className = `w-full p-3 rounded-2xl border text-left flex items-center justify-between transition ${
+                    isSelectedHere 
+                    ? 'bg-smYellow/25 border-smYellow font-black' 
+                    : 'bg-slate-50 hover:bg-blue-50 border-slate-200'
+                }`;
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-xl bg-smBlue text-smYellow font-black text-xs flex items-center justify-center">
+                            ${p.number ? '#' + escapeHTML(p.number) : '⚽'}
+                        </span>
+                        <div>
+                            <div class="font-bold text-sm text-slate-800">${escapeHTML(p.name)}</div>
+                            <div class="text-[11px] font-semibold text-slate-500">${escapeHTML(p.role)} • ${p.calledUp ? '🟢 Convocato' : '⚪ Non convocato'}</div>
+                        </div>
+                    </div>
+                    <div class="text-xs font-extrabold">
+                        ${isSelectedHere ? '<span class="text-smBlue">In questo ruolo</span>' : (isAlreadyOnPitch ? '<span class="text-amber-600">Già in campo</span>' : '<span class="text-slate-400">Scegli →</span>')}
+                    </div>
+                `;
+                listEl.appendChild(btn);
+            });
+
+            document.getElementById('player-select-modal').classList.remove('hidden');
+        }
+
+        function closePlayerModal() {
+            document.getElementById('player-select-modal').classList.add('hidden');
+            activeSlotIndex = null;
+        }
+
+        function assignPlayerToSlot(playerId) {
+            if (!isMisterUnlocked || activeSlotIndex === null) return;
+            appState.tactics.slots.forEach(s => {
+                if (s.playerId === playerId) s.playerId = null;
+            });
+            appState.tactics.slots[activeSlotIndex].playerId = playerId;
+            saveState();
+            closePlayerModal();
+            renderTactics();
+        }
+
+        function clearSlotPlayer() {
+            if (!isMisterUnlocked || activeSlotIndex === null) return;
+            appState.tactics.slots[activeSlotIndex].playerId = null;
+            saveState();
+            closePlayerModal();
+            renderTactics();
+        }
+
+        /* ==========================================================================
+           SEZIONE 3: CALENDARIO PARTITE & RISULTATI
+           ========================================================================== */
+        function updateDefaultCalLocation() {
+            const homeAway = document.getElementById('cal-homeaway').value;
+            const locInput = document.getElementById('cal-location');
+            if (homeAway === 'Casa') {
+                locInput.value = DEFAULT_HOME_PITCH;
+            } else if (locInput.value === DEFAULT_HOME_PITCH) {
+                locInput.value = '';
+            }
+        }
+
+        function addCalendarMatch(e) {
+            e.preventDefault();
+            if (!isMisterUnlocked) return;
+            const opponent = document.getElementById('cal-opponent').value.trim();
+            const date = document.getElementById('cal-date').value;
+            const time = document.getElementById('cal-time').value;
+            const homeAway = document.getElementById('cal-homeaway').value;
+            const location = document.getElementById('cal-location').value.trim();
+
+            if (!opponent || !date) return;
+
+            appState.calendar.push({
+                id: 'm_' + Date.now(),
+                opponent,
+                date,
+                time,
+                homeAway,
+                location: location || (homeAway === 'Casa' ? DEFAULT_HOME_PITCH : 'Campo Avversario'),
+                played: false,
+                goalsFor: null,
+                goalsAgainst: null,
+                notes: ''
+            });
+
+            saveState();
+            renderCalendar();
+
+            document.getElementById('cal-opponent').value = '';
+            document.getElementById('cal-location').value = homeAway === 'Casa' ? DEFAULT_HOME_PITCH : '';
+            showToast('Partita aggiunta al calendario!', '📅');
+        }
+
+        function deleteCalendarMatch(matchId) {
+            if (!isMisterUnlocked) return;
+            appState.calendar = appState.calendar.filter(m => m.id !== matchId);
+            saveState();
+            renderCalendar();
+            showToast('Partita eliminata', '🗑️');
+        }
+
+        function renderCalendar() {
+            const upcomingEl = document.getElementById('upcoming-matches-list');
+            const playedEl = document.getElementById('played-matches-list');
+            upcomingEl.innerHTML = '';
+            playedEl.innerHTML = '';
+
+            const sorted = [...appState.calendar].sort((a, b) => a.date.localeCompare(b.date));
+            const upcoming = sorted.filter(m => !m.played);
+            const played = sorted.filter(m => m.played).reverse();
+
+            let wins = 0, draws = 0, totalGoals = 0;
+            played.forEach(m => {
+                const gf = Number(m.goalsFor) || 0;
+                const ga = Number(m.goalsAgainst) || 0;
+                totalGoals += gf;
+                if (gf > ga) wins++;
+                else if (gf === ga) draws++;
+            });
+
+            document.getElementById('stat-played').textContent = played.length;
+            document.getElementById('stat-wins').textContent = wins;
+            document.getElementById('stat-draws').textContent = draws;
+            document.getElementById('stat-goals').textContent = totalGoals;
+
+            if (upcoming.length === 0) {
+                upcomingEl.innerHTML = `<div class="bg-white p-5 rounded-2xl border border-slate-200 text-center text-xs text-slate-400 font-semibold">Nessuna partita in programma.</div>`;
+            } else {
+                upcoming.forEach(m => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                    card.innerHTML = `
+                        <div class="space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${m.homeAway === 'Casa' ? 'bg-smYellow text-smBlueDark' : 'bg-blue-100 text-smBlue'}">
+                                    ${escapeHTML(m.homeAway)}
+                                </span>
+                                <span class="text-xs font-bold text-slate-500">${formatDateIT(m.date)} • ore ${escapeHTML(m.time || '--:--')}</span>
+                            </div>
+                            <div class="font-black text-base text-slate-800">San Marco U10 <span class="text-slate-400 font-bold">vs</span> ${escapeHTML(m.opponent)}</div>
+                            <div class="text-xs text-slate-500 font-medium">📍 ${escapeHTML(m.location)}</div>
+                        </div>
+                        <div class="mister-only flex items-center gap-2 self-end sm:self-center">
+                            <button onclick="openResultModal('${m.id}')" class="px-3.5 py-2 bg-smBlue hover:bg-smBlueDark text-white font-bold text-xs rounded-xl shadow-xs transition">
+                                ⚽ Risultato
+                            </button>
+                            <button onclick="deleteCalendarMatch('${m.id}')" class="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition" title="Elimina">
+                                ✕
+                            </button>
+                        </div>
+                    `;
+                    upcomingEl.appendChild(card);
+                });
+            }
+
+            if (played.length === 0) {
+                playedEl.innerHTML = `<div class="bg-white p-5 rounded-2xl border border-slate-200 text-center text-xs text-slate-400 font-semibold">Nessun risultato ancora registrato.</div>`;
+            } else {
+                played.forEach(m => {
+                    const gf = Number(m.goalsFor);
+                    const ga = Number(m.goalsAgainst);
+                    let badgeClass = 'bg-amber-100 text-amber-800 border-amber-300';
+                    let outcomeText = 'PAREGGIO';
+                    if (gf > ga) {
+                        badgeClass = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+                        outcomeText = 'VITTORIA';
+                    } else if (gf < ga) {
+                        badgeClass = 'bg-rose-100 text-rose-800 border-rose-300';
+                        outcomeText = 'SCONFITTA';
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = 'bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5';
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1">
+                                    <span class="px-2 py-0.5 rounded-md text-[10px] font-black border ${badgeClass}">${outcomeText}</span>
+                                    <span class="text-xs font-semibold text-slate-400">${formatDateIT(m.date)} (${escapeHTML(m.homeAway)})</span>
+                                </div>
+                                <div class="font-extrabold text-sm sm:text-base text-slate-800">
+                                    San Marco U10 vs ${escapeHTML(m.opponent)}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="px-3.5 py-2 bg-smBlueDark text-smYellow font-black text-lg rounded-xl tracking-wider shadow-xs">
+                                    ${gf} - ${ga}
+                                </div>
+                                <button onclick="openResultModal('${m.id}')" class="mister-only p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-bold" title="Modifica">
+                                    ✏️
+                                </button>
+                                <button onclick="deleteCalendarMatch('${m.id}')" class="mister-only p-2 text-slate-400 hover:text-red-500 rounded-xl text-xs font-bold" title="Elimina">
+                                    ✕
+                                </button>
+                            </div>
+                        </div>
+                        ${m.notes ? `<div class="bg-slate-50 px-3 py-2 rounded-xl text-xs text-slate-600 border border-slate-100 font-medium">📝 ${escapeHTML(m.notes)}</div>` : ''}
+                    `;
+                    playedEl.appendChild(card);
+                });
+            }
+        }
+
+        function openResultModal(matchId) {
+            if (!isMisterUnlocked) return;
+            const match = appState.calendar.find(m => m.id === matchId);
+            if (!match) return;
+
+            document.getElementById('edit-match-id').value = match.id;
+            document.getElementById('edit-opponent-label').textContent = match.opponent;
+            document.getElementById('edit-goals-for').value = match.goalsFor !== null ? match.goalsFor : 0;
+            document.getElementById('edit-goals-against').value = match.goalsAgainst !== null ? match.goalsAgainst : 0;
+            document.getElementById('edit-match-notes').value = match.notes || '';
+
+            document.getElementById('result-modal').classList.remove('hidden');
+        }
+
+        function closeResultModal() {
+            document.getElementById('result-modal').classList.add('hidden');
+        }
+
+        function saveMatchResult(e) {
+            e.preventDefault();
+            if (!isMisterUnlocked) return;
+            const matchId = document.getElementById('edit-match-id').value;
+            const match = appState.calendar.find(m => m.id === matchId);
+            if (!match) return;
+
+            match.played = true;
+            match.goalsFor = parseInt(document.getElementById('edit-goals-for').value, 10) || 0;
+            match.goalsAgainst = parseInt(document.getElementById('edit-goals-against').value, 10) || 0;
+            match.notes = document.getElementById('edit-match-notes').value.trim();
+
+            saveState();
+            closeResultModal();
+            renderCalendar();
+            showToast('Risultato salvato!', '🏆');
+        }
+
+        function resetMatchToUpcoming() {
+            if (!isMisterUnlocked) return;
+            const matchId = document.getElementById('edit-match-id').value;
+            const match = appState.calendar.find(m => m.id === matchId);
+            if (!match) return;
+
+            match.played = false;
+            match.goalsFor = null;
+            match.goalsAgainst = null;
+
+            saveState();
+            closeResultModal();
+            renderCalendar();
+            showToast('Partita spostata tra le prossime', '🗓️');
+        }
+
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        /* ==========================================================================
+           RIMOZIONE BADGE NETLIFY & INIZIALIZZAZIONE AL CARICAMENTO
+           ========================================================================== */
+        function removeNetlifyBadge() {
+            const keywords = ['powered by netlify', 'build your own site with netlify', 'drop a site you already have', 'netlify'];
+
+            // 1. Rimuove elementi diretti o custom elements/iframe legati a Netlify
+            document.querySelectorAll('netlify-badge, iframe[src*="netlify"], [id*="netlify"], [class*="netlify"], [data-netlify-deploy-id]').forEach(el => {
+                if (!el.closest('#section-rosa, #section-lavagna, #section-calendario, header, nav')) {
+                    el.remove();
+                }
+            });
+
+            // 2. Scansiona tutti gli elementi del DOM (inclusi Shadow DOM se presenti) per nascondere badge/modali Netlify
+            function sweepNode(root) {
+                if (!root || !root.querySelectorAll) return;
+                root.querySelectorAll('*').forEach(el => {
+                    if (el === document.documentElement || el === document.body || el === document.head) return;
+                    if (el.id === 'toast' || el.closest('#section-rosa, #section-lavagna, #section-calendario, header, nav')) return;
+
+                    // Se l'elemento ha uno ShadowRoot, inietta uno stile per nasconderne il contenuto e spazzolalo
+                    if (el.shadowRoot) {
+                        if (!el.shadowRoot.getElementById('hide-netlify-shadow')) {
+                            const styleTag = document.createElement('style');
+                            styleTag.id = 'hide-netlify-shadow';
+                            styleTag.textContent = '* { display: none !important; visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }';
+                            el.shadowRoot.appendChild(styleTag);
+                        }
+                        sweepNode(el.shadowRoot);
+                    }
+
+                    const txt = (el.textContent || '').trim().toLowerCase();
+                    if (!txt) return;
+
+                    const matchesBadge = keywords.some(k => txt.includes(k)) && txt.length < 400;
+                    if (matchesBadge) {
+                        // Risale fino all'eventuale contenitore flottante/overlay più esterno dentro <body>
+                        let target = el;
+                        while (
+                            target.parentElement &&
+                            target.parentElement !== document.body &&
+                            (target.parentElement.textContent || '').trim().toLowerCase().length < 400
+                        ) {
+                            target = target.parentElement;
+                        }
+                        if (target.parentElement === document.body) {
+                            target.style.setProperty('display', 'none', 'important');
+                            target.style.setProperty('visibility', 'hidden', 'important');
+                            target.style.setProperty('opacity', '0', 'important');
+                            target.style.setProperty('pointer-events', 'none', 'important');
+                            target.remove();
+                        }
+                    }
+                });
+            }
+
+            sweepNode(document);
+        }
+        new MutationObserver(removeNetlifyBadge).observe(document.documentElement, { childList: true, subtree: true });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            removeNetlifyBadge();
+
+            // 1. Carica stato locale
+            loadLocalState();
+
+            // 2. Ripristina eventuale sessione Mister attiva
+            if (sessionStorage.getItem(MISTER_SESSION_KEY) === '1') {
+                isMisterUnlocked = true;
+            }
+
+            // 3. Controlla se l'URL contiene il link automatico ?db=https://...
+            const urlParams = new URLSearchParams(window.location.search);
+            const paramDbUrl = urlParams.get('db');
+            const savedDbUrl = localStorage.getItem(FB_URL_KEY);
+
+            if (paramDbUrl) {
+                initFirebaseConnection(paramDbUrl, false);
+                window.history.replaceState({}, document.title, window.location.pathname);
+            } else if (savedDbUrl) {
+                initFirebaseConnection(savedDbUrl, false);
+            } else {
+                setSyncStatus('local', 'Memoria Locale');
+            }
+
+            // 4. Inizializza interfaccia
+            initMatchDetailsInputs();
+            document.getElementById('cal-date').value = getNextSaturdayISO();
+            applyMisterModeUI();
+        });
+    </script>
+</body>
+</html>
